@@ -369,6 +369,9 @@ nav::after{content:"";display:block;height:4px;background:var(--gb)}
 .wel span:nth-child(2){animation-delay:3s}.wel span:nth-child(3){animation-delay:6s}
 @keyframes wel{0%{opacity:0;transform:translateY(45%)}5%,28%{opacity:1;transform:none}33%,100%{opacity:0;transform:translateY(-45%)}}
 @media(max-width:480px){nav .w{flex-wrap:nowrap;gap:10px}.welw{font-size:15px;gap:5px}.wel{min-width:118px}nav .pill.sm{padding:0 13px;font-size:13.5px;min-height:38px;white-space:nowrap}}
+nav .w{flex-wrap:nowrap}nav ul{flex-wrap:nowrap}nav .pill.sm{white-space:nowrap;flex:none}
+@media(max-width:1200px){nav ul{gap:0 14px}nav ul a{font-size:14px}.wel{min-width:140px}nav .w{gap:6px 14px}}
+@media(max-width:1000px){nav ul{gap:0 10px}nav ul a{font-size:13px}.welw .wdot,.welw .wel{display:none}nav .pill.sm{padding:0 12px;font-size:13px}}
 @media(prefers-reduced-motion:reduce){.wel span{animation:none}.wel span:first-child{opacity:1}}
 #publication .fbk{display:block}
 .fbhero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
