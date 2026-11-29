@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phone preview · Afandi Ahmad</title>
+<style>
+body{margin:0;min-height:100vh;background:linear-gradient(135deg,#e4f3ea,#e2eef8);font:14px/1.5 system-ui,sans-serif;color:#0b2233;display:flex;flex-direction:column;align-items:center;padding:24px 12px}
+h1{font-size:18px;margin:0 0 4px}p{margin:0 0 14px;color:#566b7c}
+.bar{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:16px}
+.bar button{font:inherit;font-weight:700;border:1px solid #cfdde7;background:#fff;border-radius:999px;padding:6px 14px;cursor:pointer}
+.bar button.on{background:linear-gradient(90deg,#3aa457,#0b5ea8);color:#fff;border-color:transparent}
+.ph{width:390px;height:min(844px,calc(100vh - 150px));border:12px solid #0b2233;border-radius:44px;overflow:hidden;background:#fff;box-shadow:0 30px 60px -30px rgba(11,34,51,.6)}
+iframe{width:100%;height:100%;border:0;display:block}
+</style></head><body>
+<h1>Phone preview (390 px)</h1><p>Scroll inside the phone to see the mobile layout.</p>
+<div class="bar"><button class="on" data-u="index.html">Main page</button><button data-u="leadership/dvc-academic-international.html">DVCAI</button><button data-u="leadership/dvc-student-affairs-alumni.html">DVC Student Affairs</button><button data-u="leadership/provost-pagoh.html">Provost</button></div>
+<div class="ph"><iframe id="f" src="index.html" title="Phone view of the site"></iframe></div>
+<script>document.querySelectorAll('.bar button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.bar button').forEach(x=>x.classList.toggle('on',x===b));document.getElementById('f').src=b.dataset.u})</script>
+</body></html>
