@@ -46,7 +46,12 @@ label.f{display:flex;flex-direction:column;gap:5px;font-size:12.5px;font-weight:
 .rad{display:flex;flex-direction:column;gap:8px;margin-bottom:10px;font-size:14px}
 .rad label{display:flex;gap:8px;align-items:center;cursor:pointer}
 .pvh{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
-.pvh h2{margin:0;font-size:17px;font-weight:800}
+.tabs{display:inline-flex;background:#eef3f6;border-radius:999px;padding:3px;gap:2px}.tabs button{font:inherit;font-size:14px;font-weight:800;border:0;background:none;color:var(--mute);padding:7px 14px;border-radius:999px;cursor:pointer}.tabs button.on{background:#fff;color:var(--ink);box-shadow:0 2px 8px -3px rgba(11,34,51,.3)}
+#st{margin-top:12px}#st[hidden],#pages[hidden]{display:none}.rad-w{display:flex;justify-content:center}.rad-w svg{width:100%;max-width:470px;height:auto;overflow:visible}
+.rad-w text{font-family:inherit;font-size:12.5px;font-weight:700;fill:#2b3a46}.rad-w .sc{font-size:11px;fill:#1d8fb8;font-weight:800}
+.fb h3{font-size:14px;font-weight:800;margin:16px 0 8px;display:flex;align-items:center;gap:8px}.fb h3 i{font-style:normal;width:10px;height:10px;border-radius:50%;background:#1a9a7c}.fb h3.w i{background:#0b5ea8}
+.fb ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}.fb li{font-size:13.5px;line-height:1.5;background:#f7fafc;border-left:3px solid #1a9a7c;border-radius:0 10px 10px 0;padding:8px 12px}.fb .w+ul li{border-left-color:#2a9fd0;background:#eef6fc}.fb li b{display:block;font-size:13.5px}
+.how{margin-top:16px;font-size:13px;color:var(--mute);line-height:1.55}.how summary{cursor:pointer;font-weight:700;color:#1d8fb8}.how ul{padding-left:18px;margin:8px 0 0}
 .pvh span{font-size:12.5px;color:var(--mute)}
 #pages{margin-top:12px;display:flex;flex-direction:column;gap:12px;max-height:calc(100vh - 210px);overflow:auto;padding:4px}
 #pages canvas{width:100%;display:block;background:#fff;box-shadow:0 2px 14px rgba(11,34,51,.16);border-radius:3px}
@@ -117,10 +122,11 @@ label.f{display:flex;flex-direction:column;gap:5px;font-size:12.5px;font-weight:
 </section>
 
 <section class="card pv">
-<div class="pvh"><h2 data-t="pvh"></h2><span id="pgc"></span></div>
+<div class="pvh"><div class="tabs" role="tablist"><button type="button" role="tab" data-tab="pages" class="on" aria-selected="true" data-t="pvh"></button><button type="button" role="tab" data-tab="st" aria-selected="false" data-t="sth"></button></div><span id="pgc"></span></div>
 <div class="prog" title=""><b id="prb"></b></div>
 <p class="note" id="prt" style="margin-top:6px"></p>
 <div id="pages"></div>
+<div id="st" hidden><div class="rad-w" id="radar"></div><div class="fb" id="fb"></div><details class="how"><summary data-t="how"></summary><ul id="howl"></ul></details></div>
 <div class="acts"><button class="btn o" type="button" id="smp" data-t="smp"></button><button class="btn o" type="button" id="clr" data-t="clr"></button><button class="btn" type="button" id="pdf" data-t="pdf"></button></div>
 <p class="note" data-t="note"></p>
 </section>
@@ -142,6 +148,15 @@ s6:'Leadership and activities',t6:'State your position and what you contributed,
 s7:'Skills',t7:'Separate items with commas. State your level for each language.',skt:'Technical skills',sktp:'e.g. circuit design, PLC programming, data analysis',sks:'Software and tools',sksp:'e.g. MATLAB, AutoCAD, Python, Microsoft Excel',skn:'Soft skills',sknp:'e.g. teamwork, public speaking, problem solving',skl:'Languages',sklp:'e.g. Malay (native), English (good), Mandarin (basic)',
 s8:'Achievements and certificates',t8:"Dean's list, competitions, professional certificates or online courses.",
 s9:'References',t9:'Ask your lecturers or supervisors for permission before listing them.',rf1:'Write "Available upon request"',rf2:'List my referees',
+sth:'Strengths',how:'How is the score calculated?',fbS:'Your strengths',fbW:'Give more emphasis to',fbE:'Fill in a few sections to see your strengths chart.',
+AX:{edu:'Education',prj:'Projects',exp:'Experience',led:'Leadership',sk:'Skills',ach:'Achievements'},
+HOW:['Each area gets 0 to 5 points from simple rules, calculated in your browser. The score measures how complete and specific your resume is, not your worth as a candidate.','Projects, Experience and Leadership: 1 point per entry (up to 2), 1 if you wrote at least 2 bullet points, 1 if a bullet shows a number or result (e.g. 30%, 300 students), 1 if every entry has a role or organisation and a period.','Education: 2 for programme and institution, 1 for period, 1 for CGPA, 1 for notes such as relevant courses.','Skills: 1 for each of the 4 skill types filled in, plus 1 for at least 8 items in total.','Achievements: 2 for one item, 3 for two, 4 for three, 5 for four or more.'],
+TIP:{edu0:'Add your current programme and university.',edu1:'Add the period, CGPA or relevant courses to make your education entry complete.',
+prj0:'Add your final year project or a course project. Employers want to see what you have built.',exp0:'Add an internship, part-time or holiday job. Even small jobs show responsibility.',led0:'Add a club, society, sports or volunteer role, and say what you contributed.',
+n:'Show results with numbers, e.g. "cut water use by 30%" or "for 300 students".',b:'Write at least 2 bullet points, each starting with an action verb.',p:'Give every entry a role or organisation and a period.',m:'Add a second entry if you have one.',
+sk0:'Fill in your technical skills, software, soft skills and languages.',sk1:'Fill in all four skill types and list at least 8 skills in total.',ach0:"Add an award, competition, Dean's List or certificate, including online courses.",ach1:'Add more achievements or certificates, with the year.',
+obj0:'Write a 2 to 3 sentence career objective at the top.',obj1:'Your career objective is short. Say what you are good at and what you are looking for.',obj2:'Your career objective is long. Keep it to 2 or 3 sentences.',
+good:{edu:'Your education entry is complete.',prj:'Your projects are specific and show results.',exp:'Your experience is described with clear results.',led:'You show leadership with real contributions.',sk:'You list a broad set of skills.',ach:'You have a good record of achievements.'}},
 pvh:'Preview',pg1:'1 page',pgn:' pages',pdf:'Download PDF',smp:'Try an example',clr:'Clear all',clr2:'Tap again to clear',
 note:'This is a zero draft: a starting point. Ask your academic advisor or your career centre to review it before you send it to an employer.',
 done:' of 9 sections filled',file:'Zero Draft Resume',
@@ -167,6 +182,15 @@ s6:'Kepimpinan dan aktiviti',t6:'Nyatakan jawatan dan sumbangan anda, bukan seka
 s7:'Kemahiran',t7:'Pisahkan setiap item dengan koma. Nyatakan tahap bagi setiap bahasa.',skt:'Kemahiran teknikal',sktp:'cth. reka bentuk litar, pengaturcaraan PLC, analisis data',sks:'Perisian dan alat',sksp:'cth. MATLAB, AutoCAD, Python, Microsoft Excel',skn:'Kemahiran insaniah',sknp:'cth. kerja berpasukan, pengucapan awam, penyelesaian masalah',skl:'Bahasa',sklp:'cth. Bahasa Melayu (ibunda), Bahasa Inggeris (baik), Mandarin (asas)',
 s8:'Pencapaian dan sijil',t8:'Anugerah Dekan, pertandingan, sijil profesional atau kursus dalam talian.',
 s9:'Rujukan',t9:'Minta izin pensyarah atau penyelia anda sebelum menyenaraikan nama mereka.',rf1:'Tulis "Boleh diberikan atas permintaan"',rf2:'Senaraikan rujukan saya',
+sth:'Kekuatan',how:'Bagaimana skor dikira?',fbS:'Kekuatan anda',fbW:'Beri penekanan kepada',fbE:'Isi beberapa bahagian untuk melihat carta kekuatan anda.',
+AX:{edu:'Pendidikan',prj:'Projek',exp:'Pengalaman',led:'Kepimpinan',sk:'Kemahiran',ach:'Pencapaian'},
+HOW:['Setiap bidang mendapat 0 hingga 5 mata berdasarkan peraturan mudah, dikira dalam pelayar anda. Skor ini mengukur sejauh mana resume anda lengkap dan spesifik, bukan nilai anda sebagai calon.','Projek, Pengalaman dan Kepimpinan: 1 mata bagi setiap entri (maksimum 2), 1 jika ada sekurang-kurangnya 2 poin, 1 jika ada poin yang menunjukkan angka atau hasil (cth. 30%, 300 pelajar), 1 jika setiap entri ada peranan atau organisasi dan tempoh.','Pendidikan: 2 untuk program dan institusi, 1 untuk tempoh, 1 untuk PNGK, 1 untuk catatan seperti kursus berkaitan.','Kemahiran: 1 bagi setiap satu daripada 4 jenis kemahiran yang diisi, tambah 1 jika ada sekurang-kurangnya 8 item.','Pencapaian: 2 untuk satu item, 3 untuk dua, 4 untuk tiga, 5 untuk empat atau lebih.'],
+TIP:{edu0:'Tambah program dan universiti semasa anda.',edu1:'Tambah tempoh, PNGK atau kursus berkaitan supaya entri pendidikan lengkap.',
+prj0:'Tambah projek tahun akhir atau projek kursus. Majikan mahu melihat apa yang pernah anda bina.',exp0:'Tambah latihan industri, kerja sambilan atau kerja semasa cuti. Kerja kecil pun menunjukkan tanggungjawab.',led0:'Tambah peranan dalam kelab, persatuan, sukan atau sukarelawan, dan nyatakan sumbangan anda.',
+n:'Tunjukkan hasil dengan angka, cth. "mengurangkan penggunaan air sebanyak 30%" atau "untuk 300 pelajar".',b:'Tulis sekurang-kurangnya 2 poin, setiap satu bermula dengan kata kerja tindakan.',p:'Berikan setiap entri peranan atau organisasi dan tempoh.',m:'Tambah entri kedua jika ada.',
+sk0:'Isi kemahiran teknikal, perisian, kemahiran insaniah dan bahasa.',sk1:'Isi keempat-empat jenis kemahiran dan senaraikan sekurang-kurangnya 8 kemahiran.',ach0:'Tambah anugerah, pertandingan, Anugerah Dekan atau sijil, termasuk kursus dalam talian.',ach1:'Tambah lagi pencapaian atau sijil, berserta tahun.',
+obj0:'Tulis objektif kerjaya 2 hingga 3 ayat di bahagian atas.',obj1:'Objektif kerjaya anda pendek. Nyatakan kekuatan anda dan apa yang anda cari.',obj2:'Objektif kerjaya anda panjang. Ringkaskan kepada 2 atau 3 ayat.',
+good:{edu:'Entri pendidikan anda lengkap.',prj:'Projek anda spesifik dan menunjukkan hasil.',exp:'Pengalaman anda diterangkan dengan hasil yang jelas.',led:'Anda menunjukkan kepimpinan dengan sumbangan sebenar.',sk:'Anda menyenaraikan kemahiran yang luas.',ach:'Anda mempunyai rekod pencapaian yang baik.'}},
 pvh:'Pratonton',pg1:'1 halaman',pgn:' halaman',pdf:'Muat turun PDF',smp:'Cuba contoh',clr:'Kosongkan',clr2:'Tekan sekali lagi untuk kosongkan',
 note:'Ini zero draft: titik permulaan. Minta penasihat akademik atau pusat kerjaya anda menyemaknya sebelum dihantar kepada majikan.',
 done:' daripada 9 bahagian diisi',file:'Zero Draft Resume',
@@ -240,7 +264,9 @@ $('phf').onchange=function(){var f=this.files&&this.files[0];this.value='';if(!f
  im.onerror=function(){URL.revokeObjectURL(u)};im.src=u};
 
 /* ---------- layout (shared by preview and PDF) ---------- */
-var PW=595.28,PH=841.89,M=44,CW=PW-2*M,INK=[.043,.133,.2],MUTE=[.36,.42,.47],BLUE=[.043,.306,.635],RULE=[.80,.85,.89];
+var PW=595.28,PH=841.89,M=44,CW=PW-2*M,INK=[.043,.133,.2],MUTE=[.36,.42,.47],BLUE=[.043,.306,.635],RULE=[.80,.85,.89],TEAL=[.102,.604,.486],SKY=[.114,.561,.722],GS=[[.227,.655,.427],[.165,.624,.816],[.043,.369,.659]];
+function gcol(f){var a=f<.55?GS[0]:GS[1],b=f<.55?GS[1]:GS[2],u=f<.55?f/.55:(f-.55)/.45;return [0,1,2].map(function(i){return a[i]+(b[i]-a[i])*u})}
+function gline(pg,x,y,w,lw){var N=Math.max(8,Math.round(w/6)),sw=w/N;for(var i=0;i<N;i++)pg.push({k:'l',x1:x+i*sw,y1:y,x2:x+(i+1)*sw+.4,y2:y,w:lw,c:gcol(i/(N-1)),cap:1})}
 var WMAP={8364:128,8218:130,402:131,8222:132,8230:133,8224:134,8225:135,710:136,8240:137,352:138,8249:139,338:140,381:142,8216:145,8217:146,8220:147,8221:148,8226:149,8211:150,8212:151,732:152,8482:153,353:154,8250:155,339:156,382:158,376:159};
 function code(ch){var c=ch.charCodeAt(0);if(c>=32&&c<127)return c;if(c>=160&&c<256)return c;if(WMAP[c])return WMAP[c];if(c===8209||c===8208)return 45;if(c===8239||c===8201)return 32;return 63}
 function wid(str,f,sz){var W=f==='B'?HB:HW,w=0;for(var i=0;i<str.length;i++){w+=W[code(str[i])-32]||556}return w*sz/1000}
@@ -254,8 +280,8 @@ function layout(L){
  function need(h){if(y+h>PH-M)np()}
  function T(x,yy,str,f,sz,c,al){if(al==='r')x-=wid(str,f,sz);pg.push({k:'t',x:x,y:yy,s:str,f:f,z:sz,c:c})}
  function para(str,f,sz,c,x,max,lh){wrap(str,f,sz,max).forEach(function(l){need(lh);T(x,y+sz,l,f,sz,c);y+=lh})}
- function bullets(arr,x){arr.forEach(function(b){var ls=wrap(b,'R',9.8,CW-(x-M)-11);ls.forEach(function(l,i){need(13.4);if(!i)T(x+1,y+9.8,'•','R',9.8,BLUE);T(x+11,y+9.8,l,'R',9.8,INK);y+=13.4})})}
- function head(k,minNext){need(31+(minNext||16));y+=10;T(M,y+10.5,R[k],'B',10.5,BLUE);y+=15;pg.push({k:'l',x1:M,y1:y,x2:M+CW,y2:y,w:.7,c:RULE});y+=6}
+ function bullets(arr,x){arr.forEach(function(b){var ls=wrap(b,'R',9.8,CW-(x-M)-11);ls.forEach(function(l,i){need(13.4);if(!i)T(x+1,y+9.8,'•','R',9.8,TEAL);T(x+11,y+9.8,l,'R',9.8,INK);y+=13.4})})}
+ function head(k,minNext){need(31+(minNext||16));y+=10;T(M,y+10.5,R[k],'B',10.5,BLUE);y+=15;pg.push({k:'l',x1:M,y1:y,x2:M+CW,y2:y,w:.7,c:RULE});gline(pg,M,y,46,2);y+=6}
  function entry(o,sub){var dt=s(o.c),dw=dt?wid(dt,'R',9.5)+12:0,tl=wrap(s(o.a),'B',10.5,CW-dw);if(!tl.length)tl=[''];
   need(15+(s(sub)?13:0));tl.forEach(function(l,i){need(14.5);T(M,y+10.5,l,'B',10.5,INK);if(!i&&dt)T(M+CW,y+10.5,dt,'R',9.5,MUTE,'r');y+=14.5});
   if(s(sub))para(s(sub),'I',9.8,MUTE,M,CW,13.2);bullets(lines(o.e),M);y+=4}
@@ -263,10 +289,10 @@ function layout(L){
  var ph=!!d.photo,pw=ph?68:0,phh=ph?85:0,tw=CW-(ph?pw+16:0),y0=y;
  if(ph)pg.push({k:'i',x:M+CW-pw,y:y,w:pw,h:phh});
  var nm=s(d.nm)||R.nm;wrap(nm,'B',21,tw).forEach(function(l){T(M,y+19,l,'B',21,s(d.nm)?INK:RULE);y+=25});
- if(s(d.hl)){y+=1;para(s(d.hl),'R',11,BLUE,M,tw,14.5)}
+ if(s(d.hl)){y+=1;para(s(d.hl),'R',11,SKY,M,tw,14.5)}
  var ct=[d.em,d.tel,d.loc,d.lnk].map(s).filter(Boolean);
  if(ct.length){y+=3;var line='',out=[];ct.forEach(function(c){var tr=line?line+'   |   '+c:c;if(wid(tr,'R',9.5)>tw&&line){out.push(line);line=c}else line=tr});out.push(line);out.forEach(function(l){T(M,y+9.5,l,'R',9.5,MUTE);y+=13.5})}
- y=Math.max(y,y0+phh)+8;pg.push({k:'l',x1:M,y1:y,x2:M+CW,y2:y,w:1.6,c:BLUE});y+=2;
+ y=Math.max(y,y0+phh)+8;gline(pg,M,y,CW,1.8);y+=2;
  if(s(d.obj)){head('obj');para(s(d.obj),'R',9.8,INK,M,CW,13.6);y+=4}
  var E=d.edu.filter(function(o){return filled(o,['a','b','c','d','e'])});
  if(E.length){head('edu',30);E.forEach(function(o){var sub=[s(o.b),s(o.d)?R.cg+': '+s(o.d):''].filter(Boolean).join('  ·  ');entry(o,sub)})}
@@ -275,7 +301,7 @@ function layout(L){
  if(SK.length){head('sk');var lw=0;SK.forEach(function(r){lw=Math.max(lw,wid(R[r[0]]+':','B',9.8))});lw+=10;
   SK.forEach(function(r){var ls=wrap(s(r[1]),'R',9.8,CW-lw);ls.forEach(function(l,i){need(13.6);if(!i)T(M,y+9.8,R[r[0]]+':','B',9.8,INK);T(M+lw,y+9.8,l,'R',9.8,INK);y+=13.6})});y+=4}
  var A=d.ach.filter(function(o){return filled(o,['a','c'])});
- if(A.length){head('ach');A.forEach(function(o){var dt=s(o.c),dw=dt?wid(dt,'R',9.5)+12:0,ls=wrap(s(o.a),'R',9.8,CW-11-dw);if(!ls.length)ls=[''];ls.forEach(function(l,i){need(13.6);if(!i){T(M+1,y+9.8,'•','R',9.8,BLUE);if(dt)T(M+CW,y+9.8,dt,'R',9.5,MUTE,'r')}T(M+11,y+9.8,l,'R',9.8,INK);y+=13.6})});y+=4}
+ if(A.length){head('ach');A.forEach(function(o){var dt=s(o.c),dw=dt?wid(dt,'R',9.5)+12:0,ls=wrap(s(o.a),'R',9.8,CW-11-dw);if(!ls.length)ls=[''];ls.forEach(function(l,i){need(13.6);if(!i){T(M+1,y+9.8,'•','R',9.8,TEAL);if(dt)T(M+CW,y+9.8,dt,'R',9.5,MUTE,'r')}T(M+11,y+9.8,l,'R',9.8,INK);y+=13.6})});y+=4}
  if(d.rf==='list'){var F=d.ref.filter(function(o){return filled(o,['a','b','c','d'])});
   if(F.length){head('ref',40);var cw2=(CW-20)/2;for(var i=0;i<F.length;i+=2){var yy=y,maxy=y;[F[i],F[i+1]].forEach(function(o,j){if(!o)return;y=yy;var x=M+j*(cw2+20);
    [[o.a,'B',10.2,INK],[o.b,'R',9.6,MUTE],[o.c,'R',9.6,MUTE],[o.d,'R',9.6,INK]].forEach(function(r){if(s(r[0]))para(s(r[0]),r[1],r[2],r[3],x,cw2,13.2)});maxy=Math.max(maxy,y)});y=maxy+6}}}
@@ -298,7 +324,44 @@ function render(){photoImg(function(){
  $('pgc').textContent=pages.length===1?t('pg1'):pages.length+t('pgn');
  var n=[s(d.nm)&&(s(d.em)||s(d.tel)),s(d.obj),d.edu.some(function(o){return filled(o,['a','b'])}),d.prj.some(function(o){return filled(o,['a'])}),d.exp.some(function(o){return filled(o,['a','b'])}),d.led.some(function(o){return filled(o,['a','b'])}),s(d.skt)||s(d.sks)||s(d.skn)||s(d.skl),d.ach.some(function(o){return filled(o,['a'])}),d.rf==='req'||d.ref.some(function(o){return filled(o,['a'])})].filter(Boolean).length;
  $('prb').style.width=(n/9*100)+'%';$('prt').textContent=n+t('done')})}
-var tmr;function sched(){clearTimeout(tmr);tmr=setTimeout(render,120)}
+
+/* ---------- strengths (rule-based, transparent) ---------- */
+function scoreList(k){var X=d[k].filter(function(o){return filled(o,['a','b','c','e'])}),b=0,num=false,meta=X.length>0;
+ X.forEach(function(o){var L=lines(o.e);b+=L.length;if(L.some(function(l){return /\d/.test(l)}))num=true;if(!(s(o.b)&&s(o.c)))meta=false});
+ var sc=Math.min(2,X.length)+(b>=2?1:0)+(num?1:0)+(meta?1:0),miss=[];
+ if(!X.length)miss.push(k+'0');else{if(!num)miss.push('n');if(b<2)miss.push('b');if(!meta)miss.push('p');if(X.length<2)miss.push('m')}
+ return {s:X.length?sc:0,m:miss}}
+function scores(){var o={};
+ var E=d.edu.filter(function(e){return filled(e,['a','b'])}),e0=E[0]||{};
+ o.edu={s:E.length?(s(e0.a)&&s(e0.b)?2:1)+(s(e0.c)?1:0)+(s(e0.d)?1:0)+(lines(e0.e).length?1:0):0};o.edu.m=!E.length?['edu0']:o.edu.s<5?['edu1']:[];
+ o.prj=scoreList('prj');o.exp=scoreList('exp');o.led=scoreList('led');
+ var cats=[d.skt,d.sks,d.skn,d.skl].filter(function(v){return s(v)}),items=0;cats.forEach(function(v){items+=s(v).split(/[,;\n]+/).filter(function(x){return x.trim()}).length});
+ o.sk={s:cats.length+(items>=8?1:0)};o.sk.m=!cats.length?['sk0']:o.sk.s<5?['sk1']:[];
+ var A=d.ach.filter(function(a){return s(a.a)}).length;o.ach={s:A?Math.min(5,A+1):0};o.ach.m=!A?['ach0']:A<4?['ach1']:[];
+ return o}
+var AXK=['edu','prj','exp','led','sk','ach'];
+function drawStrength(){var o=scores(),AX=t('AX'),TIP=t('TIP'),cx=200,cy=170,r=110,n=AXK.length;
+ function pt(i,v){var a=-Math.PI/2+i*2*Math.PI/n;return [cx+Math.cos(a)*r*v/5,cy+Math.sin(a)*r*v/5]}
+ var g='<svg viewBox="-50 0 500 340" role="img" aria-label="'+esc(t('sth'))+'"><defs><linearGradient id="rg" x1="0" x2="1"><stop offset="0" stop-color="#3aa76d"/><stop offset=".55" stop-color="#2a9fd0"/><stop offset="1" stop-color="#0b5ea8"/></linearGradient></defs>';
+ for(var lv=1;lv<=5;lv++)g+='<polygon points="'+AXK.map(function(_,i){return pt(i,lv).join(',')}).join(' ')+'" fill="'+(lv%2?'#f5f9fb':'#fff')+'" stroke="#dbe5ec" stroke-width="1"/>';
+ AXK.forEach(function(_,i){var p=pt(i,5);g+='<line x1="'+cx+'" y1="'+cy+'" x2="'+p[0]+'" y2="'+p[1]+'" stroke="#dbe5ec"/>'});
+ var poly=AXK.map(function(k,i){return pt(i,Math.max(.15,o[k].s)).join(',')}).join(' ');
+ g+='<polygon points="'+poly+'" fill="url(#rg)" fill-opacity=".28" stroke="url(#rg)" stroke-width="2.5" stroke-linejoin="round"/>';
+ AXK.forEach(function(k,i){var p=pt(i,Math.max(.15,o[k].s));g+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="4" fill="#fff" stroke="#1a9a7c" stroke-width="2"/>';
+  var q=pt(i,6.15),an=Math.abs(q[0]-cx)<5?'middle':q[0]>cx?'start':'end';g+='<text x="'+q[0]+'" y="'+(q[1]+(q[1]<cy-20?-2:q[1]>cy+20?10:4))+'" text-anchor="'+an+'">'+esc(AX[k])+' <tspan class="sc">'+o[k].s+'/5</tspan></text>'});
+ $('radar').innerHTML=g+'</svg>';
+ var any=AXK.some(function(k){return o[k].s>0}),h='';
+ if(!any)h='<p class="note">'+t('fbE')+'</p>';
+ else{var lim=AXK.some(function(k){return o[k].s<4})?4:5,good=AXK.filter(function(k){return o[k].s>=lim}).sort(function(a,b){return o[b].s-o[a].s});
+  var weak=AXK.filter(function(k){return o[k].s<lim}).sort(function(a,b){return o[a].s-o[b].s}).slice(0,3);
+  if(good.length)h+='<h3><i></i>'+t('fbS')+'</h3><ul>'+good.slice(0,3).map(function(k){return '<li><b>'+esc(AX[k])+' · '+o[k].s+'/5</b>'+esc(TIP.good[k])+'</li>'}).join('')+'</ul>';
+  var W=weak.map(function(k){var m=o[k].m.slice(0,2).map(function(c){return TIP[c]});return '<li><b>'+esc(AX[k])+' · '+o[k].s+'/5</b>'+m.map(esc).join(' ')+'</li>'});
+  var wc=s(d.obj).split(/\s+/).filter(Boolean).length,ot=!wc?'obj0':wc<15?'obj1':wc>90?'obj2':'';
+  if(ot)W.push('<li><b>'+esc(t('s2'))+'</b>'+esc(TIP[ot])+'</li>');
+  if(W.length)h+='<h3 class="w"><i></i>'+t('fbW')+'</h3><ul>'+W.join('')+'</ul>'}
+ $('fb').innerHTML=h;$('howl').innerHTML=t('HOW').map(function(x){return '<li>'+esc(x)+'</li>'}).join('')}
+document.querySelectorAll('.tabs button').forEach(function(b){b.onclick=function(){document.querySelectorAll('.tabs button').forEach(function(x){var on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-selected',on);$(x.dataset.tab).hidden=!on});$('pgc').style.visibility=b.dataset.tab==='pages'?'':'hidden';if(b.dataset.tab==='pages')render()}});
+var tmr;function sched(){clearTimeout(tmr);tmr=setTimeout(function(){render();drawStrength()},120)}
 addEventListener('resize',sched);
 
 /* ---------- PDF (real text, Helvetica, WinAnsi) ---------- */
@@ -345,7 +408,7 @@ function apply(l){LG=l;document.documentElement.lang=l;document.title=t('title')
  document.querySelectorAll('[data-t]').forEach(function(e){e.textContent=t(e.dataset.t)});
  document.querySelectorAll('[data-p]').forEach(function(e){e.placeholder=t(e.dataset.p)});
  document.querySelectorAll('.lng button').forEach(function(b){b.classList.toggle('on',b.dataset.l===l);b.setAttribute('aria-pressed',b.dataset.l===l)});
- try{sessionStorage.setItem('lang',l)}catch(e){}drawLists();drawPhoto();render()}
+ try{sessionStorage.setItem('lang',l)}catch(e){}drawLists();drawPhoto();render();drawStrength()}
 document.querySelectorAll('.lng button').forEach(function(b){b.onclick=function(){apply(b.dataset.l)}});
 fillSingles();smpBtn();apply(LG);
 })();
