@@ -1,0 +1,21 @@
+# Changelog: afandiauthm.github.io
+
+Each upload to GitHub gets a new version number.
+- A new feature or section raises the first number (e.g. 2.0 → 3.0).
+- A small change or fix raises the second number (e.g. 2.0 → 2.1).
+
+## 2.0 (16 December 2026)
+- New Interactive tab with Students and Staff sections
+- Student Learning Hours (JBP) timetable planner with PDF download
+- Version number shown in the footer
+
+## 1.x (27 November – 16 December 2026)
+Earlier uploads, before version numbers were introduced:
+- 1.14: YouTube link updated
+- 1.13: Threads icon in About
+- 1.12: Career planning template with PDF download
+- 1.11: Threads contact and Google Maps link for the office
+- 1.10: BM tab size and DVCAI tables on phone
+- 1.9: HEPA and Provost logos on phone
+- 1.8: BM/EN language toggle and translated leadership pages
+- 1.0 – 1.7: initial site, leadership pages, awards and layout fixes

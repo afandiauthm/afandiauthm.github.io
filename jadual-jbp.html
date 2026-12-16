@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Student Learning Hours Timetable · Afandi Ahmad</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap">
+<style>
+:root{--ink:#0b2233;--mute:#5b6b78;--line:#e1e8ee;--gb:linear-gradient(90deg,#3aa76d,#2a9fd0 55%,#0b5ea8)}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Plus Jakarta Sans",system-ui,sans-serif;color:var(--ink);background:#f4f7fa}
+.top{max-width:1180px;margin:0 auto;padding:22px 20px 0;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.top a{font-weight:700;font-size:14px;color:#2a9fd0;text-decoration:none}
+.lng{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:2px;background:#fff;box-shadow:0 4px 12px -6px rgba(11,34,51,.25)}
+.lng button{font:inherit;font-size:14px;font-weight:700;border:0;background:none;color:var(--mute);padding:7px 13px;border-radius:999px;cursor:pointer;line-height:1}
+.lng button.on{background:var(--gb);color:#fff}
+.card{max-width:1180px;margin:16px auto;background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px;box-shadow:0 14px 34px -24px rgba(11,94,168,.4)}
+h1{margin:0;font-size:clamp(22px,3vw,32px);font-weight:800;letter-spacing:-.02em}
+h1 span{background:linear-gradient(90deg,#6fc3b0,#4f9fd8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:14px;color:var(--mute);margin:8px 0 0;line-height:1.6}
+.step{display:flex;align-items:center;gap:10px;margin:24px 0 12px;font-size:15px;font-weight:800}
+.step i{font-style:normal;width:26px;height:26px;border-radius:50%;background:var(--gb);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:13px;flex:none}
+label.f{display:flex;flex-direction:column;gap:5px;font-size:12.5px;font-weight:700;color:var(--mute)}
+.f input,.crs input{font:inherit;font-size:14px;font-weight:500;color:var(--ink);border:1.5px solid #d6e0e7;border-radius:10px;padding:9px 11px;background:#fff;width:100%}
+.f input:focus,.crs input:focus{outline:2px solid #2a9fd0;outline-offset:0;border-color:transparent}
+.r3{display:grid;grid-template-columns:2fr 1fr 1fr;gap:14px}
+.crs{display:grid;gap:8px;max-width:620px}
+.crs .hd,.crs .row{display:grid;grid-template-columns:1fr 110px 120px 40px;gap:8px;align-items:center}
+.crs .hd{font-size:12.5px;font-weight:700;color:var(--mute)}
+.crs .min{font-size:14px;font-weight:700;color:#0b5ea8;padding-left:4px}
+.x{border:0;background:#f1f4f7;color:var(--mute);border-radius:10px;height:40px;cursor:pointer;font-size:18px}
+.add{margin-top:4px;justify-self:start;font:inherit;font-weight:700;font-size:13.5px;color:#2a9fd0;background:#eef7fc;border:1px dashed #9fd0ee;border-radius:999px;padding:8px 16px;cursor:pointer}
+.btn{font:inherit;font-weight:700;font-size:15px;border:0;border-radius:999px;padding:12px 22px;cursor:pointer;color:#fff;background:var(--gb)}
+.btn.o{background:#fff;color:var(--mute);border:1px solid var(--line)}
+.btn.s{font-size:13.5px;padding:9px 16px}
+.btn:disabled{opacity:.6;cursor:wait}
+.acts{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end;margin-top:18px}
+.note{font-size:12.5px;color:var(--mute);margin:10px 0 0;text-align:right}
+.wrap{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:22px;align-items:start}
+.pal{position:sticky;top:10px;display:grid;gap:12px}
+.pg h4{margin:0 0 6px;font-size:12px;letter-spacing:.06em;color:var(--mute);text-transform:uppercase}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.nr{display:flex;gap:6px;margin-top:8px;width:100%}.nr input{flex:1;min-width:0;font:inherit;font-size:12.5px;border:1px solid #d5dee6;border-radius:999px;padding:6px 11px}.nr button{font:inherit;font-size:12.5px;font-weight:700;color:#2a9fd0;background:#eef7fc;border:1px dashed #9fd0ee;border-radius:999px;padding:5px 11px;cursor:pointer;white-space:nowrap}.chip .dx{margin-left:2px;color:#8a97a3;font-weight:800;padding:0 2px;border-radius:50%}.chip .dx:hover{color:#c0392b}
+.exf{margin:16px 0 4px}.exf img{display:block;width:100%;height:auto;aspect-ratio:1684/1190;border:1px solid #e3eaf0;border-radius:12px;box-shadow:0 4px 18px rgba(11,34,51,.08);background:#f4f7fa}.exf figcaption{margin:0 0 10px}.exf figcaption b{display:block;font-size:17px;font-weight:800;color:var(--ink)}.exf figcaption span{display:block;font-size:13px;color:var(--mute);margin-top:2px}
+.jw{position:sticky;top:8px;z-index:6;margin:0 0 14px;padding:10px 14px;border-radius:12px;font-size:13.5px;font-weight:600;line-height:1.5;display:flex;gap:10px;align-items:flex-start}.jw[hidden]{display:none}.jw{flex-direction:column;gap:4px}#crs input.miss{border-color:#e06b5c!important;background:#fff5f3;box-shadow:0 0 0 3px rgba(224,107,92,.18)}.jl{display:flex;gap:10px;align-items:flex-start}.jl.ok{color:#1f7a47}.jw i{font-style:normal;font-weight:800;flex:none}.jw.bad{background:#fdecea;color:#a3271b;border:1.5px solid #e6a59d;animation:jwb 1.1s ease-in-out infinite}.jw.bad .jl:not(.ok) i{animation:jwi 1.1s steps(1) infinite}.jw.good{background:#e9f7ef;color:#1f7a47;border:1.5px solid #a8dcbc}.jw b{font-weight:800}@keyframes jwb{0%,100%{background:#fdecea;box-shadow:0 0 0 0 rgba(192,57,43,.45)}50%{background:#ffcfc8;box-shadow:0 0 0 6px rgba(192,57,43,0)}}@keyframes jwi{0%{opacity:1}50%{opacity:.15}}@media(prefers-reduced-motion:reduce){.jw.bad,.jw.bad i{animation:none!important}}
+.chip{font:inherit;font-size:12.5px;font-weight:700;border:2px solid transparent;border-radius:999px;padding:5px 11px 5px 8px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;background:#f4f7fa;color:var(--ink);text-align:left}
+.chip i{width:14px;height:14px;border-radius:4px;flex:none;border:1px solid rgba(0,0,0,.12)}
+.chip.on{border-color:#0b2233;background:#fff;box-shadow:0 4px 10px -6px rgba(0,0,0,.35)}
+.chip.er i{background:repeating-linear-gradient(45deg,#fff 0 3px,#e2e8ee 3px 6px)}
+.scroll{overflow-x:auto}
+table.tt{border-collapse:separate;border-spacing:2px;width:100%;min-width:640px;user-select:none;-webkit-user-select:none;table-layout:fixed}
+.tt th{font-size:12px;font-weight:800;color:#fff;background:#0b5ea8;padding:7px 2px;border-radius:6px}
+.tt th.tm{background:#e6eef8;color:#0b5ea8;width:76px}
+.tt td.tm{font-size:11.5px;font-weight:700;color:var(--mute);text-align:right;padding-right:8px;white-space:nowrap}
+.tt td.c{height:26px;border-radius:4px;background:#f3f6f9;cursor:pointer;font-size:10.5px;font-weight:700;text-align:center;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;padding:0 2px}
+.tt td.c:hover{outline:2px solid #2a9fd0;outline-offset:-2px}
+.sum{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:18px;margin-top:20px}
+.sum table{width:100%;border-collapse:collapse;font-size:13px}
+.sum th{text-align:left;font-size:11.5px;color:#fff;background:#0b5ea8;padding:6px 8px}
+.sum td{border-bottom:1px solid #edf1f5;padding:6px 8px;vertical-align:middle}
+.sum td.n{text-align:right;font-variant-numeric:tabular-nums;font-weight:700}
+.sum i.sw{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:7px;vertical-align:-1px;border:1px solid rgba(0,0,0,.12)}
+.ok{color:#1f8a4c;font-weight:800}.no{color:#c0392b;font-weight:800}
+.tot{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.tot span{background:#f4f7fa;border-radius:10px;padding:8px 12px;font-size:13px}
+.tot b{font-size:16px}
+.info{margin:14px 0 4px;max-width:760px;background:#f2f8fc;border:1px solid #d7e9f5;border-radius:12px;padding:10px 14px;font-size:13.5px;line-height:1.6;color:#2b3a46}.info .ih{font-weight:800;color:#0b5ea8;margin-bottom:6px}.info .fx{font-family:ui-monospace,Menlo,Consolas,monospace;background:#fff;border-radius:8px;padding:8px 12px;margin:8px 0;display:inline-block;line-height:1.7}
+.ref{font-size:12.5px;color:var(--mute);margin-top:16px;line-height:1.6;border-top:1px solid var(--line);padding-top:12px}.ref a{color:#2a9fd0}
+.sum .dc{text-align:center;font-variant-numeric:tabular-nums;color:#2b3a46;padding:6px 2px}.sum th.dc{text-align:center;padding:6px 2px}.sum .wb{overflow-x:auto}
+.ft{font-size:11.5px;color:var(--mute);margin-top:12px;text-align:right}
+.swipe{display:none;font-size:12px;color:var(--mute);margin:0 0 6px}
+@media(max-width:900px){.wrap{grid-template-columns:1fr}.pal{position:static}.sum{grid-template-columns:1fr}}
+@media(max-width:640px){.swipe{display:block}.r3{grid-template-columns:1fr}.card{padding:18px 14px;border-radius:14px}.crs .hd,.crs .row{grid-template-columns:1fr 70px 70px 36px}.acts .btn{flex:1}}
+</style></head><body>
+<div class="top"><a href="index.html#interactive" data-t="back"></a><div class="lng" role="group" aria-label="Language"><button type="button" data-l="ms" aria-pressed="false">BM</button><button type="button" data-l="en" class="on" aria-pressed="true">EN</button></div></div>
+
+<section class="card">
+<h1><b data-t="h1a" style="font-weight:inherit"></b><span data-t="h1b"></span></h1>
+<p class="lead" data-t="lead"></p>
+<figure class="exf"><figcaption><b data-t="exh"></b><span data-t="exs"></span></figcaption><img id="eximg" alt="" width="1684" height="1190"></figure>
+
+<div class="step"><i>1</i><span data-t="s1"></span></div>
+<div class="r3"><label class="f"><span data-t="nm"></span><input id="nm" autocomplete="name" data-p="nmp"></label><label class="f"><span data-t="mx"></span><input id="mx" data-p="mxp"></label><label class="f"><span data-t="sem"></span><input id="sem" data-p="semp"></label></div>
+
+<div class="step"><i>2</i><span data-t="s2"></span></div>
+<p class="lead" style="margin-top:-4px" data-t="lead2"></p>
+<div class="crs" id="crs"></div>
+<div class="jw" id="jw0" hidden style="position:static;margin:10px 0 0"></div>
+<div class="info"><div class="ih" data-t="fxh"></div><div class="fx" data-t="fx1" style="white-space:pre-line"></div><div data-t="fx2"></div></div>
+</section>
+
+<section class="card">
+<div class="step" style="margin-top:0"><i>3</i><span data-t="s3"></span></div>
+<p class="lead" style="margin-top:-4px;margin-bottom:14px" data-t="lead3"></p>
+<div class="jw" id="jw" role="status" aria-live="polite" hidden></div>
+<div class="wrap">
+<div><p class="swipe" data-t="swipe"></p><div class="scroll"><table class="tt" id="tt"></table></div></div>
+<div class="pal" id="pal"></div>
+</div>
+</section>
+
+<section class="card">
+<div class="step" style="margin-top:0"><i>4</i><span data-t="s4"></span></div>
+<div class="jw" id="jw2" hidden></div>
+<div class="sum">
+<div><table id="tA"></table></div>
+<div><div class="wb"><table id="tB"></table></div><div class="tot" id="tot"></div></div>
+</div>
+<p class="ref"><span data-t="refh"></span> Ahmad, A., Mohamad, S., Ahmad, S. &amp; Mohd Nadzri, M. M. (2022). Pengurusan dan Kawalan Diri Berasaskan Jam Pembelajaran Pelajar (JPP) untuk Pelajar Universiti: Konsep dan Pelaksanaan. <i>Jurnal Personalia Pelajar</i>, 25(2), 223–235. <a href="https://journalarticle.ukm.my/21233/1/pp_12.pdf" target="_blank" rel="noopener">journalarticle.ukm.my/21233</a></p>
+<p class="ft" data-t="ft"></p>
+<div class="acts"><button class="btn o" type="button" id="clr" data-t="clr"></button><button class="btn" type="button" id="pdf" data-t="pdf"></button></div>
+<p class="note" data-t="note"></p>
+</section>
+
+<script>
+(function(){
+var SAMPLE={"courses":[["BEE31602",2],["BEB20303",3],["BEF25903",3],["BEF24002",2],["BEF24201",1],["BEF24103",3],["UWB10202",2]],"g":{"0-0":"a:wake","0-1":"a:wake","0-2":"a:wake","0-3":"a:wake","0-4":"a:wake","0-5":"a:wake","0-6":"a:wake","1-0":"a:prep","1-1":"a:prep","1-2":"a:prep","1-3":"a:prep","1-4":"a:prep","1-5":"a:prep","1-6":"a:prep","2-0":"a:go","2-1":"a:go","2-2":"a:go","2-3":"a:go","2-4":"a:go","2-5":"a:rec","2-6":"a:rec","3-0":"c:UWB10202","3-1":"j:BEE31602","3-2":"c:BEF24002","3-3":"j:BEF25903","3-4":"c:BEE31602","3-5":"a:wash","3-6":"j:BEB20303","4-0":"c:UWB10202","4-1":"c:BEE31602","4-2":"c:BEF24002","4-3":"j:BEB20303","4-4":"c:BEE31602","4-5":"a:wash","4-6":"j:BEB20303","5-0":"c:UWB10202","5-1":"c:BEF24201","5-2":"j:BEF24103","5-3":"j:BEB20303","5-5":"a:tidy","5-6":"j:BEF24103","6-0":"c:BEF24103","6-1":"c:BEF24201","6-2":"c:BEF24103","6-3":"c:BEB20303","6-4":"j:BEF24002","6-5":"j:BEF25903","6-6":"j:BEF24103","7-0":"j:BEF24103","7-1":"c:BEF24201","7-2":"c:BEF24103","7-3":"c:BEB20303","7-4":"j:BEF24002","7-5":"a:lunch","7-6":"a:club","8-0":"a:lunch","8-1":"a:lunch","8-2":"a:lunch","8-3":"a:lunch","8-4":"a:lunch","8-5":"a:lunch","8-6":"a:lunch","9-0":"j:BEF24201","9-1":"c:BEB20303","9-3":"c:BEF25903","9-4":"j:BEF24002","9-5":"a:lunch","9-6":"a:club","10-0":"a:back","10-1":"c:BEB20303","10-2":"a:back","10-3":"c:BEF25903","10-4":"a:back","10-6":"a:club","11-0":"a:rest","11-1":"a:back","11-2":"a:rest","11-3":"c:BEF25903","11-4":"a:rest","11-5":"a:rest","11-6":"a:rest","12-0":"a:rec","12-1":"a:rest","12-2":"a:wash","12-3":"a:back","12-4":"a:club","12-5":"a:club","12-6":"a:club","13-0":"a:dinner","13-1":"a:dinner","13-2":"a:dinner","13-3":"a:dinner","13-4":"a:dinner","13-5":"a:dinner","13-6":"a:dinner","14-0":"a:night","14-1":"a:night","14-2":"a:night","14-3":"a:night","14-4":"a:night","14-5":"a:night","14-6":"a:night","15-0":"a:night","15-1":"a:night","15-2":"a:night","15-3":"a:night","15-4":"a:night","15-5":"a:night","15-6":"a:night","16-0":"j:UWB10202","16-1":"j:BEF24201","16-2":"j:BEF24103","16-3":"j:BEE31602","16-4":"j:UWB10202","16-5":"j:BEF25903","16-6":"a:club","17-0":"j:BEB20303","17-1":"j:BEB20303","17-2":"j:BEF24103","17-3":"j:BEE31602","17-4":"j:UWB10202","17-5":"j:BEF25903","17-6":"a:club","18-0":"j:BEE31602","18-1":"j:BEF24002","18-2":"j:BEF25903","18-4":"j:UWB10202","18-5":"j:BEF25903","18-6":"a:club","19-0":"a:sleep","19-1":"a:sleep","19-2":"a:sleep","19-3":"a:sleep","19-4":"a:sleep","19-5":"a:sleep","19-6":"a:sleep","20-0":"a:sleep","20-1":"a:sleep","20-2":"a:sleep","20-3":"a:sleep","20-4":"a:sleep","20-5":"a:sleep","20-6":"a:sleep","21-0":"a:sleep","21-1":"a:sleep","21-2":"a:sleep","21-3":"a:sleep","21-4":"a:sleep","21-5":"a:sleep","21-6":"a:sleep","22-0":"a:sleep","22-1":"a:sleep","22-2":"a:sleep","22-3":"a:sleep","22-4":"a:sleep","22-5":"a:sleep","22-6":"a:sleep","23-0":"a:sleep","23-1":"a:sleep","23-2":"a:sleep","23-3":"a:sleep","23-4":"a:sleep","23-5":"a:sleep","23-6":"a:sleep"}};
+var TX={en:{back:'← Back to main page',h1a:'Student Learning Hours ',h1b:'Timetable (JBP)',title:'Student Learning Hours Timetable · Afandi Ahmad',
+lead:'Plan a full week of your time, hour by hour: classes, daily routine and self-study. The summary checks whether your self-study hours meet the minimum for every course. Your information is stored only in your browser and is not sent anywhere.',
+smp:'Load an example',jwn:'Self-study (JPK) does not yet match the formula (2 hours × credits):',jwl:'needs',jwh:'more h',jwok:'All courses meet the minimum self-study (JPK) hours.',jcn:'Class hours do not yet match the credits in step 2 (at least 1 hour of class per credit):',jcl:'has',jcof:'of',jcok:'Class hours match the credits.',jmc:'Credits not entered in step 2 for:',jmk:'A course code is missing in step 2 (row with credits but no code).',jnj:'No self-study (JPK) placed yet. Place at least 2 hours × credits for every course.',jnc:'No classes placed in the timetable yet.',exh:'Example of a completed timetable',exs:'This is what your downloaded PDF will look like.',exn:'Sample Student',addr:'+ Add',nrp:'Add your own routine, e.g. Part-time job',maxr:'Up to 6 of your own routines.',delr:'Remove',s1:'Student details',nm:'Name',nmp:'Full name',mx:'Matric no.',mxp:'e.g. AE210001',sem:'Semester',semp:'e.g. 2 2025/2026',
+s2:'Courses this semester',lead2:'Enter each course code and its credits. The minimum self-study hours (JPK) per week is 2 hours for every credit.',
+code:'Course code',cr:'Credits',min:'Min. JPK / week',add:'+ Add course',
+s3:'Fill in your weekly timetable',lead3:'Pick an item on the right, then click the cells in the timetable to fill them. Click and drag to fill several hours at once. Start with your classes, then your routine, and finally place self-study hours (JPK) for each course in the free slots.',
+swipe:'Swipe the timetable sideways to see every day →',time:'Time',
+days:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],daysL:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],
+pc:'Classes',pj:'Self-study (JPK)',pa:'Routine',er:'Eraser',noc:'Add a course in step 2 first.',
+s4:'Summary',it:'Activity',hr:'Hours / week',cls:'Classes (lectures, tutorials, labs)',jpk:'Self-study (JPK)',free:'Not filled yet',
+jc:'Course',jmin:'Min.',jgot:'Planned',jst:'Status',wd:'JPK on weekdays',we:'JPK on weekends',tj:'Total JPK',tf:'Hours filled',
+ft:'Template based on the UTHM Student Learning Hours (JBP) guide · afandiauthm.github.io',dd:['Su','M','Tu','W','Th','F','Sa'],refh:'Concept source:',fxh:'How is the minimum self-study time calculated?',fx1:'1 credit = 40 learning hours per semester\n40 hours ÷ 14 weeks ≈ 2.9 hours per week\n2.9 hours − 1 lecture hour ≈ 2 hours of self-study per week',fx2:'So every credit needs at least 2 hours of self-study (JPK) a week: a 16-credit semester needs 32 hours. Tip: place a course\'s JPK on the same day as its lecture where you can, and start from week one rather than just before exams. If you use a JPK slot for something else, replace it with time from rest or other non-essential activities.',clr:'Clear all',pdf:'Download PDF',note:'The PDF downloads straight to your device.',
+file:'JBP Timetable',ph:'Student Learning Hours Timetable (JBP)',pn:'Name',pm:'Matric no.',ps:'Semester',conf:'Replace your current timetable with the example?',
+am:'am',pm2:'pm',A:{sleep:'Sleep',wake:'Wake up (prayers, etc.)',prep:'Getting ready',go:'Travel to campus / breakfast',back:'Travel back to accommodation',lunch:'Lunch / personal matters (prayers, etc.)',rest:'Personal matters (prayers, rest, etc.)',dinner:'Dinner',rec:'Recreation',night:'Personal matters (prayers, Quran recitation, etc.)',wash:'Laundry',tidy:'Tidy room / house / study desk',club:'Clubs / hobbies / talents'}},
+ms:{back:'← Kembali ke laman utama',h1a:'Jadual Jam ',h1b:'Belajar Pelajar (JBP)',title:'Jadual Jam Belajar Pelajar · Afandi Ahmad',
+lead:'Rancang masa anda untuk seminggu penuh, jam demi jam: kelas, rutin harian dan pembelajaran kendiri. Ringkasan akan menyemak sama ada jam pembelajaran kendiri anda mencapai minimum bagi setiap kursus. Maklumat hanya disimpan dalam pelayar anda dan tidak dihantar ke mana-mana.',
+smp:'Muat contoh',jwn:'JPK belum sepadan dengan formula (2 jam × kredit):',jwl:'kurang',jwh:'j',jwok:'Semua kursus mencapai minimum jam pembelajaran kendiri (JPK).',jcn:'Jam kelas belum sepadan dengan kredit di bahagian 2 (sekurang-kurangnya 1 jam kelas bagi setiap kredit):',jcl:'baru',jcof:'daripada',jcok:'Jam kelas sepadan dengan kredit.',jmc:'Kredit belum dimasukkan di bahagian 2 untuk:',jmk:'Kod kursus belum dimasukkan di bahagian 2 (ada baris dengan kredit tetapi tiada kod).',jnj:'Belum ada jam pembelajaran kendiri (JPK) diisi. Isi sekurang-kurangnya 2 jam × kredit bagi setiap kursus.',jnc:'Belum ada kelas diisi dalam jadual.',exh:'Contoh jadual yang telah lengkap diisi',exs:'Begini rupa PDF yang anda muat turun nanti.',exn:'Pelajar Contoh',addr:'+ Tambah',nrp:'Tambah rutin sendiri, cth. Kerja sambilan',maxr:'Maksimum 6 rutin sendiri.',delr:'Buang',s1:'Maklumat pelajar',nm:'Nama',nmp:'Nama penuh',mx:'No. matrik',mxp:'cth. AE210001',sem:'Semester',semp:'cth. 2 2025/2026',
+s2:'Kursus semester ini',lead2:'Masukkan kod setiap kursus dan jumlah kreditnya. Jam pembelajaran kendiri (JPK) minimum seminggu ialah 2 jam bagi setiap kredit.',
+code:'Kod kursus',cr:'Kredit',min:'JPK min. / minggu',add:'+ Tambah kursus',
+s3:'Isi jadual mingguan anda',lead3:'Pilih satu item di sebelah kanan, kemudian klik petak dalam jadual untuk mengisinya. Tekan dan seret untuk mengisi beberapa jam sekali gus. Mulakan dengan kelas, kemudian rutin harian, dan akhir sekali letakkan jam pembelajaran kendiri (JPK) setiap kursus di slot yang kosong.',
+swipe:'Leret jadual ke tepi untuk melihat semua hari →',time:'Masa',
+days:['Ahad','Isnin','Selasa','Rabu','Khamis','Jumaat','Sabtu'],daysL:['Ahad','Isnin','Selasa','Rabu','Khamis','Jumaat','Sabtu'],
+pc:'Kelas',pj:'Pembelajaran kendiri (JPK)',pa:'Rutin',er:'Pemadam',noc:'Tambah kursus dalam langkah 2 dahulu.',
+s4:'Ringkasan',it:'Perkara',hr:'Jam / minggu',cls:'Kelas (kuliah, tutorial, makmal)',jpk:'Pembelajaran kendiri (JPK)',free:'Belum diisi',
+jc:'Kursus',jmin:'Min.',jgot:'Dirancang',jst:'Status',wd:'JPK hari bekerja',we:'JPK hujung minggu',tj:'Jumlah JPK',tf:'Jam diisi',
+ft:'Templat berdasarkan panduan Jam Belajar Pelajar (JBP) UTHM · afandiauthm.github.io',dd:['A','I','S','R','K','J','S'],refh:'Sumber konsep:',fxh:'Bagaimana JPK minimum dikira?',fx1:'1 kredit = 40 jam pembelajaran setiap semester\n40 jam ÷ 14 minggu ≈ 2.9 jam seminggu\n2.9 jam − 1 jam kuliah ≈ 2 jam pembelajaran kendiri seminggu',fx2:'Maka setiap kredit memerlukan sekurang-kurangnya 2 jam pembelajaran kendiri (JPK) seminggu: semester 16 kredit memerlukan 32 jam. Tip: letakkan JPK sesuatu kursus pada hari yang sama dengan kuliahnya jika boleh, dan mulakan dari minggu pertama, bukan hanya menjelang peperiksaan. Jika slot JPK digunakan untuk perkara lain, gantikan dengan masa rehat atau aktiviti lain yang kurang penting.',clr:'Kosongkan semua',pdf:'Muat turun PDF',note:'PDF akan dimuat turun terus ke peranti anda.',
+file:'Jadual JBP',ph:'Jadual Jam Belajar Pelajar (JBP)',pn:'Nama',pm:'No. matrik',ps:'Semester',conf:'Gantikan jadual semasa anda dengan contoh?',
+am:'pg',pm2:'ptg',A:{sleep:'Tidur',wake:'Bangun (Solat dll)',prep:'Persiapan Diri',go:'Pergerakan ke Kampus/Sarapan',back:'Pergerakan Pulang ke Penginapan',lunch:'Makan Tengahari/Urusan Diri (Solat, dll)',rest:'Urusan Diri (Solat, Rehat, dll)',dinner:'Makan Malam',rec:'Rekreasi',night:'Urusan Diri (Solat, Mengaji, dll)',wash:'Basuh Pakaian',tidy:'Kemas Bilik/Rumah/Meja Belajar',club:'Persatuan/Hobi/Bakat'}}};
+var AC=[['sleep','#7f8fb0'],['wake','#f6c89f'],['prep','#c9e7a7'],['go','#33b8ee'],['back','#ffcccc'],['lunch','#66ffcc'],['rest','#2fbf6a'],['dinner','#cc66ff'],['rec','#a8a8a8'],['night','#fff3b0'],['wash','#ff6b6b'],['tidy','#c9a8e8'],['club','#ffc21a']];
+var ACM={};AC.forEach(function(a){ACM[a[0]]=a[1]});var UC=['#e0a96d','#9b7fd1','#4fb3a9','#d97aa6','#8fa63c','#6c8ebf'];;
+var CC=['#0b5ea8','#1a9a7c','#c2410c','#7c3aed','#be185d','#0e7490','#4d7c0f','#a16207','#475569','#9333ea'];
+var LG='en';try{if(sessionStorage.getItem('lang')==='ms')LG='ms'}catch(e){}
+function t(k){return TX[LG][k]}
+function $(i){return document.getElementById(i)}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+var S='jbpPlanner1',d;try{d=JSON.parse(localStorage.getItem(S)||'null')}catch(e){}
+if(!d)d={nm:'',mx:'',sem:'',courses:[['',''],['',''],['','']],g:{}};
+function store(){try{localStorage.setItem(S,JSON.stringify(d))}catch(e){}}
+var brush=null;if(!d.cr)d.cr=[];
+function ALL(){return AC.map(function(a){return [a[0],a[1],t('A')[a[0]],0]}).concat(d.cr.map(function(c){return [c[0],c[2],c[1],1]}))}
+function acol(k){if(ACM[k])return ACM[k];for(var i=0;i<d.cr.length;i++)if(d.cr[i][0]===k)return d.cr[i][2];return null}
+function alab(k){if(ACM[k])return t('A')[k];for(var i=0;i<d.cr.length;i++)if(d.cr[i][0]===k)return d.cr[i][1];return ''}
+function codes(){var o=[];d.courses.forEach(function(c){var k=(c[0]||'').trim().toUpperCase();if(k&&o.indexOf(k)<0)o.push(k)});return o}
+function ccol(code){var i=codes().indexOf(code);return CC[(i<0?CC.length-1:i)%CC.length]}
+function hexA(h,a){var n=parseInt(h.slice(1),16);return 'rgba('+(n>>16)+','+((n>>8)&255)+','+(n&255)+','+a+')'}
+function look(v){if(!v)return null;var ty=v[0],k=v.slice(2);
+ if(ty==='c')return {bg:ccol(k),fg:'#fff',txt:k,lab:t('cls')};
+ if(ty==='j')return {bg:hexA(ccol(k),.18),fg:ccol(k),txt:'JPK '+k,lab:'JPK',bd:ccol(k)};
+ if(ty==='a'&&acol(k))return {bg:acol(k),fg:'#0b2233',txt:'',lab:alab(k)};return null}
+function hl(h){var x=h%24,a=x%12||12,b=(x+1)%12||12,s=(x+1)%24<12?t('am'):t('pm2');return a+'–'+b+' '+s}
+/* courses */
+function drawCourses(){var h='<div class="hd"><span>'+t('code')+'</span><span>'+t('cr')+'</span><span>'+t('min')+'</span><span></span></div>';
+ d.courses.forEach(function(c,i){var cr=parseFloat(c[1]);h+='<div class="row"><input data-ci="'+i+'" data-cf="0" value="'+esc(c[0])+'" placeholder="BEE31602" maxlength="12" style="text-transform:uppercase"><input data-ci="'+i+'" data-cf="1" value="'+esc(c[1])+'" inputmode="numeric" maxlength="2" placeholder="3"><span class="min">'+(cr>0?(2*cr)+(LG==='ms'?' j':' h'):'–')+'</span><button class="x" type="button" data-del="'+i+'" aria-label="×">×</button></div>'});
+ h+='<button class="add" type="button" id="addc">'+t('add')+'</button>';$('crs').innerHTML=h;
+ $('addc').onclick=function(){d.courses.push(['','']);store();drawCourses()}}
+$('crs').addEventListener('input',function(e){var el=e.target;if(el.dataset.ci==null)return;var i=+el.dataset.ci,f=+el.dataset.cf;d.courses[i][f]=f==0?el.value.toUpperCase():el.value.replace(/[^\d.]/g,'');store();
+ if(f==1){var cr=parseFloat(d.courses[i][1]);el.parentNode.querySelector('.min').textContent=cr>0?(2*cr)+(LG==='ms'?' j':' h'):'–'}drawPal();drawTT();drawSum()});
+$('crs').addEventListener('click',function(e){var b=e.target.closest('[data-del]');if(!b)return;var i=+b.dataset.del,k=(d.courses[i][0]||'').toUpperCase();d.courses.splice(i,1);
+ if(k&&codes().indexOf(k)<0)Object.keys(d.g).forEach(function(x){if(d.g[x].slice(2)===k&&d.g[x][0]!=='a')delete d.g[x]});store();drawCourses();drawPal();drawTT();drawSum()});
+/* palette */
+function drawPal(){var cs=codes(),h='';
+ function chip(v,sw,lab,cls){return '<button type="button" class="chip'+(cls||'')+(brush===v?' on':'')+'" data-b="'+v+'"><i style="'+sw+'"></i>'+esc(lab)+'</button>'}
+ h+='<div class="pg"><h4>'+t('pc')+'</h4><div class="chips">'+(cs.length?cs.map(function(c){return chip('c:'+c,'background:'+ccol(c),c)}).join(''):'<span class="lead" style="margin:0;font-size:12.5px">'+t('noc')+'</span>')+'</div></div>';
+ h+='<div class="pg"><h4>'+t('pj')+'</h4><div class="chips">'+cs.map(function(c){return chip('j:'+c,'background:'+hexA(ccol(c),.18)+';border-color:'+ccol(c),'JPK '+c)}).join('')+'</div></div>';
+ h+='<div class="pg"><h4>'+t('pa')+'</h4><div class="chips">'+ALL().map(function(a){var c=chip('a:'+a[0],'background:'+a[1],a[2]);return a[3]?c.replace('</button>','<span class="dx" data-delr="'+a[0]+'" title="'+t('delr')+'">×</span></button>'):c}).join('')+'</div>'+(d.cr.length<6?'<div class="nr"><input id="nrn" maxlength="40" placeholder="'+esc(t('nrp'))+'"><button type="button" id="nra">'+t('addr')+'</button></div>':'<p class="lead" style="margin:6px 0 0;font-size:12px">'+t('maxr')+'</p>')+'</div>';
+ h+='<div class="pg"><div class="chips">'+chip('x','',t('er'),' er')+'</div></div>';
+ $('pal').innerHTML=h}
+function addR(){var el=$('nrn'),v=(el&&el.value||'').trim();if(!v||d.cr.length>=6)return;var used=d.cr.map(function(c){return c[2]}),col=UC.filter(function(c){return used.indexOf(c)<0})[0]||UC[0],id='u'+Date.now().toString(36);d.cr.push([id,v,col]);brush='a:'+id;store();drawPal();drawSum();var n=$('nrn');if(n)n.focus()}
+$('pal').addEventListener('keydown',function(e){if(e.target.id==='nrn'&&e.key==='Enter'){e.preventDefault();addR()}});
+$('pal').addEventListener('click',function(e){if(e.target.id==='nra'){addR();return}var dx=e.target.closest('[data-delr]');if(dx){var id=dx.dataset.delr;d.cr=d.cr.filter(function(c){return c[0]!==id});Object.keys(d.g).forEach(function(k){if(d.g[k]==='a:'+id)delete d.g[k]});if(brush==='a:'+id)brush=null;store();drawPal();drawTT();drawSum();return}var b=e.target.closest('[data-b]');if(!b)return;brush=b.dataset.b;drawPal()});
+/* timetable */
+function paintTd(td){var v=d.g[td.dataset.k],L=look(v);td.style.background=L?L.bg:'';td.style.color=L?L.fg:'';td.style.boxShadow=L&&L.bd?'inset 0 0 0 1.5px '+L.bd:'';td.textContent=L?L.txt:'';td.title=t('daysL')[+td.dataset.k.split('-')[1]]+', '+hl(5+ +td.dataset.k.split('-')[0])+(L?' · '+(L.txt||L.lab)+(L.txt&&v[0]==='a'?'':v[0]==='a'?'':''):'')}
+function drawTT(){var h='<thead><tr><th class="tm">'+t('time')+'</th>'+t('days').map(function(x){return '<th>'+x+'</th>'}).join('')+'</tr></thead><tbody>';
+ for(var r=0;r<24;r++){h+='<tr><td class="tm">'+hl(5+r)+'</td>';for(var c=0;c<7;c++)h+='<td class="c" data-k="'+r+'-'+c+'"></td>';h+='</tr>'}
+ $('tt').innerHTML=h+'</tbody>';document.querySelectorAll('#tt td.c').forEach(paintTd)}
+function apply1(td){if(!brush)return;var k=td.dataset.k;if(brush==='x')delete d.g[k];else d.g[k]=brush;paintTd(td)}
+var down=false;
+$('tt').addEventListener('pointerdown',function(e){var td=e.target.closest('td.c');if(!td)return;if(!brush){$('pal').scrollIntoView({behavior:'smooth',block:'center'});return}
+ if(e.pointerType==='mouse'){e.preventDefault();down=true;apply1(td)}});
+$('tt').addEventListener('pointerover',function(e){if(!down)return;var td=e.target.closest('td.c');if(td)apply1(td)});
+document.addEventListener('pointerup',function(){if(down){down=false;store();drawSum()}});
+$('tt').addEventListener('click',function(e){var td=e.target.closest('td.c');if(!td||e.pointerType==='mouse'||(e.detail&&matchMedia('(pointer:fine)').matches))return;apply1(td);store();drawSum()});
+/* summary */
+function stats(){var C={},A={},cls=0,J={},JD={},wd=0,we=0,filled=0;Object.keys(d.g).forEach(function(k){var v=d.g[k],ty=v[0],x=v.slice(2),day=+k.split('-')[1];if(!look(v))return;filled++;
+ if(ty==='a')A[x]=(A[x]||0)+1;else if(ty==='c'){cls++;C[x]=(C[x]||0)+1}else{J[x]=(J[x]||0)+1;JD[x]=JD[x]||[0,0,0,0,0,0,0];JD[x][day]++;if(day===0||day===6)we++;else wd++}});return {C:C,A:A,cls:cls,J:J,JD:JD,wd:wd,we:we,filled:filled}}
+function drawSum(){var s=stats(),h='<tr><th>'+t('it')+'</th><th style="text-align:right">'+t('hr')+'</th></tr>';
+ h+='<tr><td><i class="sw" style="background:#0b5ea8"></i>'+t('cls')+'</td><td class="n">'+s.cls+'</td></tr>';
+ ALL().forEach(function(a){h+='<tr><td><i class="sw" style="background:'+a[1]+'"></i>'+esc(a[2])+'</td><td class="n">'+(s.A[a[0]]||0)+'</td></tr>'});
+ h+='<tr><td><i class="sw" style="background:'+hexA('#0b5ea8',.18)+'"></i>'+t('jpk')+'</td><td class="n">'+(s.wd+s.we)+'</td></tr>';
+ h+='<tr><td style="color:var(--mute)">'+t('free')+'</td><td class="n" style="color:var(--mute)">'+(168-s.filled)+'</td></tr>';$('tA').innerHTML=h;
+ var g='<tr><th>'+t('jc')+'</th><th class="dc">'+t('cr')+'</th><th class="dc">'+t('jmin')+'</th>'+t('dd').map(function(x){return '<th class="dc">'+x+'</th>'}).join('')+'<th class="dc">'+t('jgot')+'</th><th>'+t('jst')+'</th></tr>',DT=[0,0,0,0,0,0,0];
+ d.courses.forEach(function(c){var k=(c[0]||'').trim().toUpperCase();if(!k)return;var cr=parseFloat(c[1])||0,mn=2*cr,got=s.J[k]||0,ok=got>=mn&&mn>0;
+  var jd=s.JD[k]||[0,0,0,0,0,0,0];jd.forEach(function(n,i){DT[i]+=n});g+='<tr><td style="white-space:nowrap"><i class="sw" style="background:'+ccol(k)+'"></i>'+esc(k)+'</td><td class="dc">'+(cr||'–')+'</td><td class="dc">'+(mn||'–')+'</td>'+jd.map(function(n){return '<td class="dc">'+(n||'')+'</td>'}).join('')+'<td class="dc" style="font-weight:800">'+got+'</td><td class="'+(ok?'ok':'no')+'">'+(mn?(ok?'✓':'✗ −'+(mn-got)):'–')+'</td></tr>'});
+ g+='<tr><td style="font-weight:800">Σ</td><td></td><td></td>'+DT.map(function(n){return '<td class="dc" style="font-weight:800">'+n+'</td>'}).join('')+'<td class="dc" style="font-weight:800">'+(s.wd+s.we)+'</td><td></td></tr>';$('tB').innerHTML=g;
+ var tm=0;d.courses.forEach(function(c){tm+=2*(parseFloat(c[1])||0)});
+ var lack=[],cl=[],mcr=[],mk=0,any=Object.keys(d.g).some(function(k){return d.g[k][0]==='j'}),anyc=Object.keys(d.g).some(function(k){return d.g[k][0]==='c'}),fill=Object.keys(d.g).length>0,nc=0;d.courses.forEach(function(c){var k=(c[0]||'').trim().toUpperCase(),cr=parseFloat(c[1])||0;if(k&&!cr)mcr.push(k);if(!k&&cr)mk=1;if(!k||!cr)return;nc++;var g2=s.J[k]||0;if(g2<2*cr)lack.push([k,2*cr-g2]);var h2=s.C[k]||0;if(h2<cr)cl.push([k,h2,cr])});
+ function msg(bad,okTxt,head,items){return bad?'<div class="jl"><i>⚠</i><span>'+esc(head)+' '+items+'</span></div>':'<div class="jl ok"><i>✓</i><span>'+esc(okTxt)+'</span></div>'}
+ document.querySelectorAll('#crs input').forEach(function(el){var c=d.courses[+el.dataset.ci];if(!c)return;var k=(c[0]||'').trim(),cr=parseFloat(c[1])||0;el.classList.toggle('miss',+el.dataset.cf===1?(!!k&&!cr):(!k&&!!cr))});
+ var bad=mcr.length||mk||(fill&&nc&&(!any||lack.length||!anyc||cl.length));
+ ['jw','jw2'].forEach(function(id){var w=$(id);if(!w)return;if(!mcr.length&&!mk&&(!nc||!fill)){w.hidden=true;return}w.hidden=false;var h='';
+  if(mcr.length)h+=msg(1,'',t('jmc'),mcr.map(function(k){return '<b>'+esc(k)+'</b>'}).join(' · '));
+  if(mk)h+=msg(1,'',t('jmk'),'');
+  if(nc&&fill&&!anyc)h+=msg(1,'',t('jnc'),'');
+  if(nc&&fill&&!any)h+=msg(1,'',t('jnj'),'');
+  if(anyc)h+=msg(cl.length,t('jcok'),t('jcn'),cl.map(function(q){return '<b>'+esc(q[0])+'</b> '+t('jcl')+' '+q[1]+' '+t('jcof')+' '+q[2]+' '+t('jwh').replace(/^more /,'')}).join(' · '));
+  if(any)h+=msg(lack.length,t('jwok'),t('jwn'),lack.map(function(q){return '<b>'+esc(q[0])+'</b> '+t('jwl')+' '+q[1]+' '+t('jwh')}).join(' · '));
+  w.className='jw '+(bad?'bad':'good');w.innerHTML=h});
+ var w0=$('jw0');if(w0){var h0='';if(mcr.length)h0+=msg(1,'',t('jmc'),mcr.map(function(k){return '<b>'+esc(k)+'</b>'}).join(' · '));if(mk)h0+=msg(1,'',t('jmk'),'');w0.hidden=!h0;w0.className='jw bad';w0.style.position='static';w0.innerHTML=h0}
+ $('tot').innerHTML='<span>'+t('tj')+': <b>'+(s.wd+s.we)+'</b> / '+tm+'</span><span>'+t('wd')+': <b>'+s.wd+'</b></span><span>'+t('we')+': <b>'+s.we+'</b></span><span>'+t('tf')+': <b>'+s.filled+'</b> / 168</span>'}
+/* fields */
+['nm','mx','sem'].forEach(function(k){var el=$(k);el.value=d[k]||'';el.addEventListener('input',function(){d[k]=el.value;store()})});
+function exRender(){(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(function(){var keep=d,kb=brush;d={nm:t('exn'),mx:'AE210001',sem:'2 2025/2026',courses:SAMPLE.courses.map(function(c){return [c[0],String(c[1])]}),g:JSON.parse(JSON.stringify(SAMPLE.g)),cr:[]};try{var u=makeCanvas().toDataURL('image/jpeg',.88);$('eximg').src=u;$('eximg').alt=t('exh')}catch(e){}finally{d=keep;brush=kb}})}
+var exReady=1;exRender();
+$('clr').onclick=function(){d={nm:'',mx:'',sem:'',courses:[['',''],['',''],['','']],g:{},cr:[]};['nm','mx','sem'].forEach(function(k){$(k).value=''});try{localStorage.removeItem(S)}catch(e){}brush=null;drawCourses();drawPal();drawTT();drawSum()};
+/* language */
+function apply(l){LG=l;document.documentElement.lang=l;document.title=t('title');
+ document.querySelectorAll('[data-t]').forEach(function(e){e.textContent=t(e.dataset.t)});
+ document.querySelectorAll('[data-p]').forEach(function(e){e.placeholder=t(e.dataset.p)});
+ document.querySelectorAll('.lng button').forEach(function(b){b.classList.toggle('on',b.dataset.l===l);b.setAttribute('aria-pressed',b.dataset.l===l)});
+ try{sessionStorage.setItem('lang',l)}catch(e){}drawCourses();drawPal();drawTT();drawSum();if(typeof exReady!=='undefined')exRender()}
+document.querySelectorAll('.lng button').forEach(function(b){b.onclick=function(){apply(b.dataset.l)}});
+apply(LG);
+/* PDF */
+function rr(x,X,y,w,h,r,fill,stroke,lw){x.beginPath();x.moveTo(X+r,y);x.arcTo(X+w,y,X+w,y+h,r);x.arcTo(X+w,y+h,X,y+h,r);x.arcTo(X,y+h,X,y,r);x.arcTo(X,y,X+w,y,r);x.closePath();if(fill){x.fillStyle=fill;x.fill()}if(stroke){x.strokeStyle=stroke;x.lineWidth=lw||2;x.stroke()}}
+function makeCanvas(){var W=1684,H=1190,cv=document.createElement('canvas');cv.width=W*2;cv.height=H*2;var x=cv.getContext('2d');x.scale(2,2);var FF='"Plus Jakarta Sans",Arial,sans-serif';
+ function f(s,w){x.font=(w||500)+' '+s+'px '+FF}
+ function fit(txt,mw){while(txt.length>1&&x.measureText(txt).width>mw)txt=txt.slice(0,-1);return txt}
+ x.fillStyle='#fff';x.fillRect(0,0,W,H);x.textBaseline='middle';x.textAlign='left';
+ f(34,800);x.fillStyle='#0b2233';x.fillText(t('ph'),40,52);
+ f(19,600);var mx=40;[[t('pn'),d.nm],[t('pm'),d.mx],[t('ps'),d.sem]].forEach(function(p){x.fillStyle='#5b6b78';f(19,600);x.fillText(p[0]+':',mx,96);var w=x.measureText(p[0]+': ').width;f(19,500);x.fillStyle='#0b2233';x.fillText(p[1]||'–',mx+w,96);mx+=w+Math.max(180,x.measureText(p[1]||'–').width+50)});
+ var gx=40,gy=124,tw=96,cw=(1080-tw)/7,rh=(H-gy-60-34)/24;
+ x.textAlign='center';t('days').forEach(function(dn,i){rr(x,gx+tw+i*cw+1.5,gy,cw-3,30,6,'#0b5ea8');f(16,800);x.fillStyle='#fff';x.fillText(dn,gx+tw+i*cw+cw/2,gy+15)});
+ rr(x,gx,gy,tw-4,30,6,'#e6eef8');f(15,800);x.fillStyle='#0b5ea8';x.fillText(t('time'),gx+tw/2-2,gy+15);
+ for(var r=0;r<24;r++){var yy=gy+34+r*rh;x.textAlign='right';f(13,700);x.fillStyle='#5b6b78';x.fillText(hl(5+r),gx+tw-10,yy+rh/2);x.textAlign='center';
+  for(var c=0;c<7;c++){var v=d.g[r+'-'+c],L=look(v),cx=gx+tw+c*cw+1.5;rr(x,cx,yy+1,cw-3,rh-2,4,L?L.bg:'#f3f6f9',L&&L.bd?L.bd:null,1.5);
+   if(L&&L.txt){f(12.5,700);x.fillStyle=L.fg;x.fillText(fit(L.txt,cw-8),cx+(cw-3)/2,yy+rh/2+.5)}}}
+ var sx=1150,sy=124,s=stats(),lw=W-40-sx;
+ f(17,800);x.textAlign='left';x.fillStyle='#0b2233';x.fillText(t('it'),sx,sy+8);x.textAlign='right';x.fillText(t('hr'),W-40,sy+8);
+ var rows=[['#0b5ea8',t('cls'),s.cls]].concat(ALL().map(function(a){return [a[1],a[2],s.A[a[0]]||0]})).concat([[hexA('#0b5ea8',.18),t('jpk'),s.wd+s.we]]),ry=sy+30;
+ rows.forEach(function(q){rr(x,sx,ry-7,14,14,3,q[0]);f(14,500);x.fillStyle='#2b3a46';x.textAlign='left';x.fillText(fit(q[1],lw-70),sx+22,ry);x.textAlign='right';f(14,700);x.fillStyle='#0b2233';x.fillText(String(q[2]),W-40,ry);x.strokeStyle='#edf1f5';x.lineWidth=1;x.beginPath();x.moveTo(sx,ry+12);x.lineTo(W-40,ry+12);x.stroke();ry+=25});
+ ry+=18;f(17,800);x.fillStyle='#0b2233';x.textAlign='left';x.fillText(t('jc'),sx,ry);var cX=sx+108,dw=(lw-108-80-104)/7;x.textAlign='center';var hd=[t('cr'),t('jmin')].concat(t('dd')).concat([t('jgot')]),cpos=[cX+14,cX+50].concat([0,1,2,3,4,5,6].map(function(i){return cX+80+dw*i+dw/2})).concat([W-40-80]);f(12,800);hd.forEach(function(h,i){x.fillText(fit(h,i==9?52:i<2?40:dw+6),cpos[i],ry)});x.textAlign='right';x.fillText(t('jst'),W-40,ry);ry+=26;var DT=[0,0,0,0,0,0,0];
+ d.courses.forEach(function(c){var k=(c[0]||'').trim().toUpperCase();if(!k)return;var cr=parseFloat(c[1])||0,mn=2*cr,got=s.J[k]||0,ok=got>=mn&&mn>0;
+  rr(x,sx,ry-7,14,14,3,ccol(k));f(13.5,600);x.fillStyle='#0b2233';x.textAlign='left';x.fillText(fit(k,88),sx+20,ry);x.textAlign='center';f(13.5,600);var jd=s.JD[k]||[0,0,0,0,0,0,0];jd.forEach(function(n,i){DT[i]+=n});
+  [cr||'–',mn||'–'].concat(jd.map(function(n){return n||''})).concat([got]).forEach(function(vv,i){x.fillStyle='#0b2233';f(13.5,i==9?800:600);x.fillText(String(vv),cpos[i],ry)});x.textAlign='right';x.fillStyle=ok?'#1f8a4c':'#c0392b';f(13.5,800);x.fillText(mn?(ok?'✓':'✗ −'+(mn-got)):'–',W-40,ry);
+  x.strokeStyle='#edf1f5';x.beginPath();x.moveTo(sx,ry+12);x.lineTo(W-40,ry+12);x.stroke();ry+=25});
+ f(13.5,800);x.fillStyle='#0b2233';x.textAlign='left';x.fillText('Σ',sx+20,ry);x.textAlign='center';DT.forEach(function(n,i){x.fillText(String(n),cpos[i+2],ry)});x.fillText(String(s.wd+s.we),cpos[9],ry);ry+=10;
+ var tm=0;d.courses.forEach(function(c){tm+=2*(parseFloat(c[1])||0)});ry+=14;
+ [[t('tj'),(s.wd+s.we)+' / '+tm],[t('wd'),s.wd],[t('we'),s.we],[t('tf'),s.filled+' / 168']].forEach(function(q){f(15,600);x.fillStyle='#5b6b78';x.textAlign='left';x.fillText(q[0],sx,ry);f(15,800);x.fillStyle='#0b2233';x.textAlign='right';x.fillText(String(q[1]),W-40,ry);ry+=24});
+ f(12.5,500);x.fillStyle='#5b6b78';x.textAlign='left';x.fillText(fit(t('refh')+' Ahmad, A. et al. (2022). Jurnal Personalia Pelajar, 25(2), 223–235.',lw+4),sx,H-48);x.textAlign='right';f(13,500);x.fillText(t('ft'),W-40,H-26);x.textAlign='left';return cv}
+function makePdf(cv){var b64=cv.toDataURL('image/jpeg',0.92).split(',')[1],bin=atob(b64),img=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)img[i]=bin.charCodeAt(i);
+ var PW=842,PH=595,m=14,iw=PW-2*m,ih=iw*cv.height/cv.width;if(ih>PH-2*m){ih=PH-2*m;iw=ih*cv.width/cv.height}var ox=(PW-iw)/2,oy=(PH-ih)/2;
+ var cs='q '+iw.toFixed(2)+' 0 0 '+ih.toFixed(2)+' '+ox.toFixed(2)+' '+oy.toFixed(2)+' cm /Im0 Do Q';
+ var parts=[],off=[],len=0;function add(s){var u=typeof s==='string'?new TextEncoder().encode(s):s;parts.push(u);len+=u.length}
+ add('%PDF-1.4\n');function obj(n,body){off[n]=len;add(n+' 0 obj\n');body.forEach(add);add('\nendobj\n')}
+ obj(1,['<< /Type /Catalog /Pages 2 0 R >>']);obj(2,['<< /Type /Pages /Kids [3 0 R] /Count 1 >>']);
+ obj(3,['<< /Type /Page /Parent 2 0 R /MediaBox [0 0 '+PW+' '+PH+'] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R >>']);
+ obj(4,['<< /Type /XObject /Subtype /Image /Width '+cv.width+' /Height '+cv.height+' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+img.length+' >>\nstream\n',img,'\nendstream']);
+ obj(5,['<< /Length '+cs.length+' >>\nstream\n'+cs+'\nendstream']);
+ var xr=len,s='xref\n0 6\n0000000000 65535 f \n';for(var k=1;k<=5;k++)s+=('0000000000'+off[k]).slice(-10)+' 00000 n \n';
+ add(s+'trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n'+xr+'\n%%EOF');return new Blob(parts,{type:'application/pdf'})}
+$('pdf').onclick=function(){var btn=this,n=(d.nm||'').trim();btn.disabled=true;
+ (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(function(){
+  try{var bl=makePdf(makeCanvas()),u=URL.createObjectURL(bl),a=document.createElement('a');a.href=u;a.download=t('file')+(n?' - '+n.replace(/[\\\/:*?"<>|]/g,''):'')+'.pdf';document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},60000)}
+  catch(e){try{window.print()}catch(_){}}btn.disabled=false})};
+})();
+</script>
+</body></html>
