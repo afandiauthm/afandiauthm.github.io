@@ -4,6 +4,10 @@ Each upload to GitHub gets a new version number.
 - A new feature or section raises the first number (e.g. 2.0 → 3.0).
 - A small change or fix raises the second number (e.g. 2.0 → 2.1).
 
+## 2.4 (16 December 2026)
+- "What is SLT?" (BM: "Apa itu JBP?") 20-second explainer video, playing inside the planner card in the Interactive tab, under the card description (BM and EN versions with soft background music, follows the language toggle)
+- English terms: JBP is now "Student Learning Time (SLT)" and JPK is now "Self-Study Hour (SSH)" across the site, the planner page, its PDF and the English video (BM keeps JBP and JPK)
+
 ## 2.3 (16 December 2026)
 - Visitor numbers and the "Visitors by country" panel now update every 30 minutes (was every night, then every 2 hours)
 - Total visitors never shows 0 while GoatCounter's public counter is still catching up
