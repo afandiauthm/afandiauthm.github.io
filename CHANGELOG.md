@@ -4,6 +4,9 @@ Each upload to GitHub gets a new version number.
 - A new feature or section raises the first number (e.g. 2.0 → 3.0).
 - A small change or fix raises the second number (e.g. 2.0 → 2.1).
 
+## 2.6 (16 December 2026)
+- New student tool in the Interactive tab: "Zero Draft Resume" (BM: "Bina zero draft resume anda"). Students fill in nine sections (personal details, career objective, education, projects, work experience, leadership and activities, skills, achievements, references) with tips and examples, see a live A4 preview, and download a one-column resume as a PDF with real, selectable text. Optional passport-style photo. Works in the browser only; nothing is sent anywhere. Resume headings follow the BM/EN toggle.
+
 ## 2.5 (16 December 2026)
 - "Plan your academic career" 20-second explainer video inside the career planner card (BM and EN versions with background music, follows the language toggle)
 - Interactive tab cards: smaller icon sitting on the same line as the card title
