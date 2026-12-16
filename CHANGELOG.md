@@ -5,7 +5,7 @@ Each upload to GitHub gets a new version number.
 - A small change or fix raises the second number (e.g. 2.0 → 2.1).
 
 ## 2.3 (16 December 2026)
-- "What is JBP?" 20-second explainer video next to the JBP planner card in the Interactive tab (BM and EN versions, follows the language toggle)
+- "What is JBP?" 20-second explainer video next to the JBP planner card in the Interactive tab (BM and EN versions with soft background music, follows the language toggle)
 
 ## 2.2 (16 December 2026)
 - Tablet portrait view: the top menu now sits on its own row below a line, like the phone view (landscape unchanged)
