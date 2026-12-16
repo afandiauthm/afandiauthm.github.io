@@ -4,6 +4,9 @@ Each upload to GitHub gets a new version number.
 - A new feature or section raises the first number (e.g. 2.0 → 3.0).
 - A small change or fix raises the second number (e.g. 2.0 → 2.1).
 
+## 2.2 (16 December 2026)
+- Tablet portrait view: the top menu now sits on its own row below a line, like the phone view (landscape unchanged)
+
 ## 2.1 (16 December 2026)
 - Visitor counter: GoatCounter tracking on all 13 pages
 - Total visitors shown in the footer
