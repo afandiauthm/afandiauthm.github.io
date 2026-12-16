@@ -5,7 +5,7 @@ Each upload to GitHub gets a new version number.
 - A small change or fix raises the second number (e.g. 2.0 → 2.1).
 
 ## 2.4 (16 December 2026)
-- "What is SLT?" (BM: "Apa itu JBP?") 20-second explainer video, playing at the top of the Interactive tab, under its heading (BM and EN versions with soft background music, follows the language toggle)
+- "What is SLT?" (BM: "Apa itu JBP?") 20-second explainer video, playing inside the planner card in the Interactive tab, under the card description (BM and EN versions with soft background music, follows the language toggle)
 - English name for JBP is now "Student Learning Time (SLT)" across the site and the SLT planner page
 
 ## 2.3 (16 December 2026)
