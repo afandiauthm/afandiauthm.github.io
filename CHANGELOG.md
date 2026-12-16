@@ -4,6 +4,10 @@ Each upload to GitHub gets a new version number.
 - A new feature or section raises the first number (e.g. 2.0 → 3.0).
 - A small change or fix raises the second number (e.g. 2.0 → 2.1).
 
+## 2.5 (16 December 2026)
+- "Plan your academic career" 20-second explainer video inside the career planner card (BM and EN versions with background music, follows the language toggle)
+- Interactive tab cards: smaller icon sitting on the same line as the card title
+
 ## 2.4 (16 December 2026)
 - "What is SLT?" (BM: "Apa itu JBP?") 20-second explainer video, playing inside the planner card in the Interactive tab, under the card description (BM and EN versions with soft background music, follows the language toggle)
 - English terms: JBP is now "Student Learning Time (SLT)" and JPK is now "Self-Study Hour (SSH)" across the site, the planner page, its PDF and the English video (BM keeps JBP and JPK)
