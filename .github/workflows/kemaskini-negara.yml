@@ -1,7 +1,7 @@
 name: Kemas kini pelawat mengikut negara
 on:
   schedule:
-    - cron: "0 16 * * *"   # 12:00 tengah malam waktu Malaysia
+    - cron: "0 */2 * * *"   # setiap 2 jam
   workflow_dispatch:
 permissions:
   contents: write
