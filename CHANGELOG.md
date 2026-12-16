@@ -4,13 +4,19 @@ Each upload to GitHub gets a new version number.
 - A new feature or section raises the first number (e.g. 2.0 → 3.0).
 - A small change or fix raises the second number (e.g. 2.0 → 2.1).
 
+## 2.3 (16 December 2026)
+- Visitor numbers and the "Visitors by country" panel now update every 30 minutes (was every night, then every 2 hours)
+- Total visitors never shows 0 while GoatCounter's public counter is still catching up
+- Country flags shown as images, so they also appear on Windows
+- The visitor counter loads after the page, so the browser no longer keeps "loading"
+
 ## 2.2 (16 December 2026)
 - Tablet portrait view: the top menu now sits on its own row below a line, like the phone view (landscape unchanged)
 
 ## 2.1 (16 December 2026)
 - Visitor counter: GoatCounter tracking on all 13 pages
 - Total visitors shown in the footer
-- "Visitors by country" panel, updated every night (12 midnight Malaysia time) by GitHub Actions
+- "Visitors by country" panel, updated automatically by GitHub Actions (now every 30 minutes, see 2.3)
 
 ## 2.0 (16 December 2026)
 - New Interactive tab with Students and Staff sections
