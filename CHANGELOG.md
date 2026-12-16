@@ -6,6 +6,7 @@ Each upload to GitHub gets a new version number.
 
 ## 2.4 (16 December 2026)
 - "What is JBP?" 20-second explainer video next to the JBP planner card in the Interactive tab (BM and EN versions with soft background music, follows the language toggle)
+- English name for JBP is now "Student Learning Time (SLT)" across the site and the SLT planner page
 
 ## 2.3 (16 December 2026)
 - Visitor numbers and the "Visitors by country" panel now update every 30 minutes (was every night, then every 2 hours)
