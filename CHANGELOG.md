@@ -4,6 +4,11 @@ Each upload to GitHub gets a new version number.
 - A new feature or section raises the first number (e.g. 2.0 → 3.0).
 - A small change or fix raises the second number (e.g. 2.0 → 2.1).
 
+## 2.1 (16 December 2026)
+- Visitor counter: GoatCounter tracking on all 13 pages
+- Total visitors shown in the footer
+- "Visitors by country" panel, updated every night (12 midnight Malaysia time) by GitHub Actions
+
 ## 2.0 (16 December 2026)
 - New Interactive tab with Students and Staff sections
 - Student Learning Hours (JBP) timetable planner with PDF download
