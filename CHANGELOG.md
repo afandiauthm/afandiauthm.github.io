@@ -4,6 +4,9 @@ Each upload to GitHub gets a new version number.
 - A new feature or section raises the first number (e.g. 2.0 → 3.0).
 - A small change or fix raises the second number (e.g. 2.0 → 2.1).
 
+## 2.8 (17 December 2026)
+- Footer title now on three lines, without comma or full stop: "Deputy Vice-Chancellor" / "(Academic & International)" / "Universiti Tun Hussein Onn Malaysia" (BM: "Timbalan Naib Canselor" / "(Akademik & Antarabangsa)" / "Universiti Tun Hussein Onn Malaysia").
+
 ## 2.7 (16 December 2026)
 - Invited Talks, 2026: added "Amanah sebagai Pemimpin Akademik" (Master Class for Efficient Leaders, High-Impact TVET Leadership Programme (HILead) 2026), 16 December 2026, with a link to the slides as a PDF (BM: "Slaid (PDF)").
 - Talk totals updated: 104 talks in all, 24 under Leadership & organisational development; topic percentages recalculated.
