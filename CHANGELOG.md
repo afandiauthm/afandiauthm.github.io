@@ -4,11 +4,18 @@ Each upload to GitHub gets a new version number.
 - A new feature or section raises the first number (e.g. 2.0 → 3.0).
 - A small change or fix raises the second number (e.g. 2.0 → 2.1).
 
-## 2.7 (18 December 2026)
+## 2.9 (18 December 2026)
 - Zero Draft Resume, Strengths tab: the spider chart now scores six competencies from the MQF 2.0 learning outcome clusters (knowledge and technical skills, communication, leadership and teamwork, problem solving and innovation, digital and numeracy skills, ethics, professionalism and enterprise) instead of resume sections. Evidence comes from keywords in each bullet point, and bullet points that start with an action verb and show a measurable result earn more.
 - Orange dashed rings with labels show the target for each year of study (Year 1 to final year, final year = 5/5). Feedback lists all six competencies under "Your strengths" or "Give more emphasis to", each with an example sentence, plus an evidence list and a "How is the score calculated?" note.
 - Printing the chart on the last page of the PDF is now optional and off by default; the year-of-study rings are a separate option, also off by default, so the PDF is not used to compare students by year.
 - "Tips for writing bullet points" now sit in the Projects, Experience and Leadership sections of the form, each with its own weak and strong example, and every entry checks its bullet points live as the student types.
+
+## 2.8 (17 December 2026)
+- Footer title now on three lines, without comma or full stop: "Deputy Vice-Chancellor" / "(Academic & International)" / "Universiti Tun Hussein Onn Malaysia" (BM: "Timbalan Naib Canselor" / "(Akademik & Antarabangsa)" / "Universiti Tun Hussein Onn Malaysia").
+
+## 2.7 (16 December 2026)
+- Invited Talks, 2026: added "Amanah sebagai Pemimpin Akademik" (Master Class for Efficient Leaders, High-Impact TVET Leadership Programme (HILead) 2026), 16 December 2026, with a link to the slides as a PDF (BM: "Slaid (PDF)").
+- Talk totals updated: 104 talks in all, 24 under Leadership & organisational development; topic percentages recalculated.
 
 ## 2.6 (16 December 2026)
 - New student tool in the Interactive tab: "Zero Draft Resume" (BM: "Bina zero draft resume anda"). Students fill in nine sections (personal details, career objective, education, projects, work experience, leadership and activities, skills, achievements, references) with tips and examples, see a live A4 preview, and download a one-column resume as a PDF with real, selectable text. Optional passport-style photo. Works in the browser only; nothing is sent anywhere. Resume headings follow the BM/EN toggle.
