@@ -54,7 +54,7 @@ label.f{display:flex;flex-direction:column;gap:5px;font-size:12.5px;font-weight:
 .fb ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}.fb li{font-size:13.5px;line-height:1.5;background:#f7fafc;border-left:3px solid #1a9a7c;border-radius:0 10px 10px 0;padding:8px 12px}.fb .w+ul li{border-left-color:#2a9fd0;background:#eef6fc}.fb li b{display:block;font-size:13.5px}
 .inc{display:flex;gap:8px;align-items:flex-start;font-size:13px;color:var(--ink);background:#eef7fb;border-radius:10px;padding:9px 12px;margin-bottom:8px;cursor:pointer;line-height:1.45}.inc input{margin-top:2px}.incw{margin-top:14px}.inc.sub{margin-left:26px;background:#fdf5ec}.inc.sub.off{opacity:.45;pointer-events:none}
 .yr{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:700;color:var(--mute);margin-bottom:4px}.yr select{font:inherit;font-size:14px;color:var(--ink);border:1.5px solid #d6e0e7;border-radius:10px;padding:6px 10px;background:#fff}
-.fb h3.q i{background:#6b7c88}.fb ul.bq li{border-left-color:#9aabb7;background:#f3f5f7;font-size:13px}.fb ul.bq li b{font-weight:600;font-style:italic;margin-bottom:2px}
+.bqt{font-size:13px;line-height:1.5;color:var(--ink);background:#f3f5f7;border-left:3px solid #9aabb7;border-radius:0 10px 10px 0;padding:8px 12px;margin:0 0 10px}.bqt b{display:block;font-weight:800;margin-bottom:2px}.bqx{margin:8px 0 2px;font-size:12.5px;line-height:1.5;color:var(--ink)}.bqx:empty{display:none}.bqx p{margin:0 0 6px;font-weight:700}.bqx p.ok{color:#1a7a62}.bqx ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}.bqx li{background:#f3f5f7;border-left:3px solid #9aabb7;border-radius:0 8px 8px 0;padding:6px 10px}.bqx li b{display:block;font-weight:600;font-style:italic}
 .evk{margin-top:10px}.evk b{font-size:13px;color:var(--ink)}.evk ul{margin:4px 0 0;padding-left:18px}.evk li{font-size:12.5px}.evk small{color:#1a9a7c;font-weight:700}.evk p{margin:2px 0 0;font-size:12.5px}
 .how{margin-top:16px;font-size:13px;color:var(--mute);line-height:1.55}.how summary{cursor:pointer;font-weight:700;color:#1d8fb8}.how ul{padding-left:18px;margin:8px 0 0}
 .pvh span{font-size:12.5px;color:var(--mute)}
@@ -99,12 +99,15 @@ label.f{display:flex;flex-direction:column;gap:5px;font-size:12.5px;font-weight:
 <div id="L-edu"></div>
 <div class="step"><i>4</i><span data-t="s4"></span></div>
 <p class="tip" data-t="t4"></p>
+<div class="bqt"><b data-t="bqh"></b><span data-t="bqi"></span></div>
 <div id="L-prj"></div>
 <div class="step"><i>5</i><span data-t="s5"></span></div>
 <p class="tip" data-t="t5"></p>
+<div class="bqt"><b data-t="bqh"></b><span data-t="bqi"></span></div>
 <div id="L-exp"></div>
 <div class="step"><i>6</i><span data-t="s6"></span></div>
 <p class="tip" data-t="t6"></p>
+<div class="bqt"><b data-t="bqh"></b><span data-t="bqi"></span></div>
 <div id="L-led"></div>
 
 <div class="step"><i>7</i><span data-t="s7"></span></div>
@@ -147,14 +150,14 @@ nm:'Full name',nmp:'e.g. Nur Aisyah binti Ahmad',hl:'Headline (optional)',hlp:'e
 phb:'Add photo',phc:'Change photo',phx:'Remove',phn:'Optional. Cropped to passport shape; it stays in your browser.',
 s2:'Career objective',t2:'Write 2 to 3 sentences: who you are, your main strengths, and what you are looking for (for example, an internship in a named field).',obj:'Objective',objp:'e.g. Final-year electrical engineering student with hands-on experience in IoT and embedded systems, seeking an industrial training placement where I can contribute to product development and grow as an engineer.',
 s3:'Education',t3:'List the most recent first. Leave CGPA empty if you prefer not to show it yet.',
-s4:'Projects and final year project',t4:'Start each line with an action verb (designed, built, analysed) and state the result, ideally with a number.',
+s4:'Projects and final year project',t4:'Include your final year project, course projects and competition entries. Write one bullet point per line.',
 s5:'Work experience and industrial training',t5:'Include internships, part-time and holiday jobs. Small jobs still show responsibility and reliability.',
 s6:'Leadership and activities',t6:'State your position and what you contributed, not only your membership.',
 s7:'Skills',t7:'Separate items with commas. State your level for each language.',skt:'Technical skills',sktp:'e.g. circuit design, PLC programming, data analysis',sks:'Software and tools',sksp:'e.g. MATLAB, AutoCAD, Python, Microsoft Excel',skn:'Soft skills',sknp:'e.g. teamwork, public speaking, problem solving',skl:'Languages',sklp:'e.g. Malay (native), English (good), Mandarin (basic)',
 s8:'Achievements and certificates',t8:"Dean's list, competitions, professional certificates or online courses.",
 s9:'References',t9:'Ask your lecturers or supervisors for permission before listing them.',rf1:'Write "Available upon request"',rf2:'List my referees',
 sth:'Strengths',inc:'Print this chart on the last page of the PDF (off by default; the chart is for your own reflection)',incr:'Also print the year-of-study target rings (off by default, so the PDF is not used to compare students by year)',how:'How is the score calculated?',fbS:'Your strengths',fbW:'Give more emphasis to',fbE:'Write a few bullet points in Projects, Experience or Leadership to see your competency chart.',
-RG:['Year 1','Year 2','Year 3','Final year'],rgn:'<b>Each ring is a year-of-study target.</b> If your shape stays inside the ring for your year, that competency needs more evidence.',evh:'Evidence for each competency',evn:'No evidence yet.',bqh:'Tips for writing bullet points',bqi:'Start each bullet point with an action verb and end with a result someone can measure. Weak: "Responsible for office work." Strong: "Organised a career fair for 300 students."',bqall:'All {n} of your bullet points follow this tip.',bqsome:'{k} of your {n} bullet points follow this tip. Improve the ones below:',
+RG:['Year 1','Year 2','Year 3','Final year'],rgn:'<b>Each ring is a year-of-study target.</b> If your shape stays inside the ring for your year, that competency needs more evidence.',evh:'Evidence for each competency',evn:'No evidence yet.',bqh:'Tips for writing bullet points',bqi:'Start each bullet point with an action verb and end with a result someone can measure. Weak: "Responsible for office work." Strong: "Organised a career fair for 300 students."',bqall:'All your bullet points here follow this tip.',bqsome:'{k} of {n} bullet points here follow this tip. Improve the ones below:',
 BQ:{v:'Start with an action verb (e.g. designed, led, analysed)',w:'Weak opening; replace with what you achieved',q:'Add a measurable result (number, %, RM, people)',l:'Too short; say what you did and the result',L:'Too long; keep it to one or two lines'},
 AX:{tek:'Knowledge & technical',kom:'Communication',kpb:'Leadership & teamwork',pmi:'Problem solving & innovation',dig:'Digital & numeracy',epk:'Ethics, professionalism & enterprise'},
 AXS:{tek:'Technical',kom:'Communication',kpb:'Leadership',pmi:'Problem solving',dig:'Digital',epk:'Professionalism'},
@@ -186,14 +189,14 @@ nm:'Nama penuh',nmp:'cth. Nur Aisyah binti Ahmad',hl:'Tajuk ringkas (pilihan)',h
 phb:'Tambah foto',phc:'Tukar foto',phx:'Buang',phn:'Pilihan. Dipotong mengikut bentuk pasport; kekal dalam pelayar anda.',
 s2:'Objektif kerjaya',t2:'Tulis 2 hingga 3 ayat: siapa anda, kekuatan utama anda, dan apa yang anda cari (contohnya latihan industri dalam bidang tertentu).',obj:'Objektif',objp:'cth. Pelajar tahun akhir kejuruteraan elektrik yang berpengalaman dalam IoT dan sistem terbenam, mencari tempat latihan industri untuk menyumbang kepada pembangunan produk dan berkembang sebagai jurutera.',
 s3:'Pendidikan',t3:'Senaraikan yang terkini dahulu. Biarkan PNGK kosong jika anda belum mahu memaparkannya.',
-s4:'Projek dan projek tahun akhir',t4:'Mulakan setiap baris dengan kata kerja tindakan (mereka bentuk, membina, menganalisis) dan nyatakan hasilnya, sebaiknya dengan angka.',
+s4:'Projek dan projek tahun akhir',t4:'Masukkan projek tahun akhir, projek kursus dan penyertaan pertandingan. Tulis satu poin bagi setiap baris.',
 s5:'Pengalaman kerja dan latihan industri',t5:'Termasuk latihan industri, kerja sambilan dan kerja semasa cuti. Kerja kecil pun menunjukkan tanggungjawab dan kebolehpercayaan.',
 s6:'Kepimpinan dan aktiviti',t6:'Nyatakan jawatan dan sumbangan anda, bukan sekadar keahlian.',
 s7:'Kemahiran',t7:'Pisahkan setiap item dengan koma. Nyatakan tahap bagi setiap bahasa.',skt:'Kemahiran teknikal',sktp:'cth. reka bentuk litar, pengaturcaraan PLC, analisis data',sks:'Perisian dan alat',sksp:'cth. MATLAB, AutoCAD, Python, Microsoft Excel',skn:'Kemahiran insaniah',sknp:'cth. kerja berpasukan, pengucapan awam, penyelesaian masalah',skl:'Bahasa',sklp:'cth. Bahasa Melayu (ibunda), Bahasa Inggeris (baik), Mandarin (asas)',
 s8:'Pencapaian dan sijil',t8:'Anugerah Dekan, pertandingan, sijil profesional atau kursus dalam talian.',
 s9:'Rujukan',t9:'Minta izin pensyarah atau penyelia anda sebelum menyenaraikan nama mereka.',rf1:'Tulis "Boleh diberikan atas permintaan"',rf2:'Senaraikan rujukan saya',
 sth:'Kekuatan',inc:'Cetak carta ini pada muka surat terakhir PDF (tidak ditanda secara lalai; carta ini untuk renungan anda sendiri)',incr:'Cetak juga gelang sasaran tahun pengajian (tidak ditanda secara lalai, supaya PDF tidak digunakan untuk membandingkan pelajar mengikut tahun)',how:'Bagaimana skor dikira?',fbS:'Kekuatan anda',fbW:'Beri penekanan kepada',fbE:'Tulis beberapa poin dalam Projek, Pengalaman atau Kepimpinan untuk melihat carta kompetensi anda.',
-RG:['Tahun 1','Tahun 2','Tahun 3','Tahun akhir'],rgn:'<b>Setiap gelang ialah sasaran tahun pengajian.</b> Jika bentuk anda berada di dalam gelang bagi tahun anda, kompetensi tersebut perlukan lebih banyak bukti.',evh:'Bukti bagi setiap kompetensi',evn:'Belum ada bukti.',bqh:'Tips menulis poin',bqi:'Mulakan setiap poin dengan kata kerja tindakan dan akhiri dengan hasil yang boleh diukur. Lemah: "Bertanggungjawab untuk kerja pejabat." Kuat: "Menganjurkan karnival kerjaya untuk 300 pelajar."',bqall:'Semua {n} poin anda sudah mengikut tips ini.',bqsome:'{k} daripada {n} poin anda sudah mengikut tips ini. Perbaiki poin di bawah:',
+RG:['Tahun 1','Tahun 2','Tahun 3','Tahun akhir'],rgn:'<b>Setiap gelang ialah sasaran tahun pengajian.</b> Jika bentuk anda berada di dalam gelang bagi tahun anda, kompetensi tersebut perlukan lebih banyak bukti.',evh:'Bukti bagi setiap kompetensi',evn:'Belum ada bukti.',bqh:'Tips menulis poin',bqi:'Mulakan setiap poin dengan kata kerja tindakan dan akhiri dengan hasil yang boleh diukur. Lemah: "Bertanggungjawab untuk kerja pejabat." Kuat: "Menganjurkan karnival kerjaya untuk 300 pelajar."',bqall:'Semua poin anda di sini sudah mengikut tips ini.',bqsome:'{k} daripada {n} poin di sini sudah mengikut tips ini. Perbaiki poin di bawah:',
 BQ:{v:'Mulakan dengan kata kerja tindakan (cth. mereka bentuk, mengetuai, menganalisis)',w:'Permulaan lemah; gantikan dengan apa yang anda capai',q:'Tambah hasil yang boleh diukur (angka, %, RM, bilangan orang)',l:'Terlalu pendek; nyatakan apa yang anda buat dan hasilnya',L:'Terlalu panjang; ringkaskan kepada satu atau dua baris'},
 AX:{tek:'Pengetahuan & teknikal',kom:'Komunikasi',kpb:'Kepimpinan & kerja berpasukan',pmi:'Penyelesaian masalah & inovasi',dig:'Digital & numerasi',epk:'Etika, profesionalisme & keusahawanan'},
 AXS:{tek:'Teknikal',kom:'Komunikasi',kpb:'Kepimpinan',pmi:'Penyelesaian masalah',dig:'Digital',epk:'Profesionalisme'},
@@ -255,15 +258,19 @@ function drawList(k){
   h+='<div class="ent"><div class="eh"><span>'+t('lab')[k]+' '+(i+1)+'</span><button type="button" class="rm" data-rm="'+k+'.'+i+'">'+t('rm')+'</button></div><div class="'+(k==='ach'?'g3':'g2')+'">';
   F.forEach(function(f){var key=k+'.'+i+'.'+f[0],val=esc(o[f[0]]||'');
    h+='<label class="f'+(f[3]?' full':'')+'"><span>'+f[1]+'</span>'+(f[4]?'<textarea rows="3" data-k="'+key+'" placeholder="'+esc(f[2])+'">'+val+'</textarea>':'<input data-k="'+key+'" placeholder="'+esc(f[2])+'" value="'+val+'">')+'</label>'});
-  h+='</div></div>'});
+  h+='</div>'+(BQK[k]?'<div class="bqx" id="bq-'+k+'-'+i+'">'+bqBox(o.e)+'</div>':'')+'</div>'});
  if(k!=='ref'||d.rf==='list')h+='<button type="button" class="add" data-add="'+k+'">'+t('add')[k]+'</button>';
  $('L-'+k).innerHTML=h}
+var BQK={prj:1,exp:1,led:1};
+function bqBox(v){var B=lines(v);if(!B.length)return '';var bad=[],k=0;B.forEach(function(b){var q=bq(b);if(q.iss.length)bad.push([b,q]);else k++});
+ if(!bad.length)return '<p class="ok">✓ '+esc(t('bqall').replace('{n}',B.length))+'</p>';
+ return '<p>'+esc(t('bqsome').replace('{k}',k).replace('{n}',B.length))+'</p><ul>'+bad.map(function(x){return '<li><b>“'+esc(x[0])+'”</b>'+x[1].iss.map(function(c){return '• '+esc(t('BQ')[c])}).join('<br>')+'</li>'}).join('')+'</ul>'}
 function drawLists(){LISTS.forEach(drawList)}
 function fillSingles(){document.querySelectorAll('#form [data-k]').forEach(function(el){var k=el.dataset.k;if(k.indexOf('.')<0)el.value=d[k]||''});
  document.querySelectorAll('input[name=rf]').forEach(function(r){r.checked=r.value===d.rf});$('inc').checked=!!d.pc;$('incr').checked=!!d.pr;$('incrl').classList.toggle('off',!d.pc)}
 $('form').addEventListener('input',function(e){var el=e.target,k=el.dataset&&el.dataset.k;
  if(el.name==='rf'){d.rf=el.value;if(d.rf==='list'&&!d.ref.length)d.ref.push({});drawList('ref');store();sched();return}
- if(!k)return;var p=k.split('.');if(p.length===1)d[k]=el.value;else d[p[0]][+p[1]][p[2]]=el.value;store();sched()});
+ if(!k)return;var p=k.split('.');if(p.length===1)d[k]=el.value;else{d[p[0]][+p[1]][p[2]]=el.value;if(BQK[p[0]]&&p[2]==='e'){var bx=$('bq-'+p[0]+'-'+p[1]);if(bx)bx.innerHTML=bqBox(el.value)}}store();sched()});
 $('form').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
  if(b.dataset.add){var k=b.dataset.add;d[k].push({});drawList(k);store();var ins=$('L-'+k).querySelectorAll('.ent');var last=ins[ins.length-1];if(last){var f=last.querySelector('input,textarea');if(f)f.focus()}sched()}
  else if(b.dataset.rm){var p=b.dataset.rm.split('.');d[p[0]].splice(+p[1],1);drawList(p[0]);store();sched()}});
@@ -415,10 +422,6 @@ function drawStrength(){var o=scores(),AX=t('AXS'),cx=200,cy=170,r=110,n=AXK.len
  if(!any)h='<p class="note">'+t('fbE')+'</p>';
  else{if(fb.good.length)h+='<h3><i></i>'+t('fbS')+'</h3><ul>'+fb.good.map(function(it){return '<li><b>'+esc(it[0])+'</b>'+esc(it[1])+'</li>'}).join('')+'</ul>';
   if(fb.weak.length)h+='<h3 class="w"><i></i>'+t('fbW')+'</h3><ul>'+fb.weak.map(function(it){return '<li><b>'+esc(it[0])+'</b>'+esc(it[1])+'</li>'}).join('')+'</ul>'}
- /* bullet check */
- var B=bullets().filter(function(b){return !b.edu}),strong=0,bad=[];B.forEach(function(b){var q=bq(b.t);if(!q.iss.length)strong++;else bad.push([b,q])});
- if(B.length){h+='<h3 class="q"><i></i>'+t('bqh')+'</h3><p class="note" style="margin:0 0 6px">'+esc(t('bqi'))+'</p><p class="note" style="margin:0 0 8px;font-weight:700;color:var(--ink)">'+(bad.length?esc(t('bqsome').replace('{k}',strong).replace('{n}',B.length)):'✓ '+esc(t('bqall').replace('{n}',B.length)))+'</p>';
-  if(bad.length)h+='<ul class="bq">'+bad.slice(0,6).map(function(x){return '<li><b>“'+esc(x[0].t)+'”</b>'+x[1].iss.map(function(c){return '• '+esc(t('BQ')[c])}).join('<br>')+'</li>'}).join('')+'</ul>'}
  $('fb').innerHTML=h;
  var AXL=t('AX');$('evd').innerHTML=AXK.map(function(k){return '<div class="evk"><b>'+esc(AXL[k])+' · '+fmt1(o[k].s)+'/5</b>'+(o[k].ev.length?'<ul>'+o[k].ev.map(function(e){return '<li>'+esc(e[0])+' <small>+'+e[2]+'</small></li>'}).join('')+'</ul>':'<p>'+esc(t('evn'))+'</p>')+'</div>'}).join('');
  $('howl').innerHTML=t('HOW').map(function(x){return '<li>'+esc(x)+'</li>'}).join('')}
