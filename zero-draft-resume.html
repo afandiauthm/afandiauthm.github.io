@@ -462,7 +462,7 @@ function makePdf(){
  add(x+'trailer\n<< /Size '+(last+1)+' /Root 1 0 R /Info '+last+' 0 R >>\nstartxref\n'+xr+'\n%%EOF');
  return new Blob(parts,{type:'application/pdf'})}
 $('pdf').onclick=function(){var n=s(d.nm);try{var u=URL.createObjectURL(makePdf()),a=document.createElement('a');a.href=u;a.download=t('file')+(n?' - '+n.replace(/[\\\/:*?"<>|]/g,''):'')+'.pdf';document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},60000)}catch(e){console.error(e)}};
-window._zdrPdf=makePdf;window._zdrScores=function(){var o=scores(),r={};AXK.forEach(function(k){r[k]=[o[k].p,o[k].ev.length]});return r};
+window._zdrPdf=makePdf;
 
 /* ---------- buttons, language ---------- */
 function empty(){return !(s(d.nm)||s(d.obj)||s(d.skt)||LISTS.some(function(k){return d[k].some(function(o){return Object.keys(o).some(function(q){return s(o[q])})})}))}
