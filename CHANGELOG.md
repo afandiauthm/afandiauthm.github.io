@@ -4,6 +4,9 @@ Each upload to GitHub gets a new version number.
 - A new feature or section raises the first number (e.g. 2.0 → 3.0).
 - A small change or fix raises the second number (e.g. 2.0 → 2.1).
 
+## 2.10 (18 December 2026)
+- "Zero Draft Resume" 20-second explainer video inside the resume builder card in the Interactive tab, under the card description (BM and EN versions with background music, follows the language toggle). It shows filling in the sections, writing strong bullet points (weak and strong example), the MQF 2.0 strengths chart and the PDF download.
+
 ## 2.9 (18 December 2026)
 - Zero Draft Resume, Strengths tab: the spider chart now scores six competencies from the MQF 2.0 learning outcome clusters (knowledge and technical skills, communication, leadership and teamwork, problem solving and innovation, digital and numeracy skills, ethics, professionalism and enterprise) instead of resume sections. Evidence comes from keywords in each bullet point, and bullet points that start with an action verb and show a measurable result earn more.
 - Orange dashed rings with labels show the target for each year of study (Year 1 to final year, final year = 5/5). Feedback lists all six competencies under "Your strengths" or "Give more emphasis to", each with an example sentence, plus an evidence list and a "How is the score calculated?" note.
