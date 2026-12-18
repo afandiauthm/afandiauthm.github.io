@@ -5,7 +5,7 @@ Each upload to GitHub gets a new version number.
 - A small change or fix raises the second number (e.g. 2.0 → 2.1).
 
 ## 2.11 (18 December 2026)
-- Home screen shortcut icon: when the site is added to a phone's home screen (iPhone "Add to Home Screen", Android "Add to Home screen"), the shortcut now shows the official KekalPositif logo (with "@Afandi Ahmad") on a white background, named "KekalPositif". Browser tabs show the KekalPositif logo as the favicon. Added on every page (main page, leadership pages and student/staff tools), with a web app manifest for Android.
+- Home screen shortcut icon: when the site is added to a phone's home screen (iPhone "Add to Home Screen", Android "Add to Home screen"), the shortcut now shows the "KEKAL POSITIF +" mark from the official KekalPositif logo on a white background, named "KekalPositif". Browser tabs show the KekalPositif logo as the favicon. Added on every page (main page, leadership pages and student/staff tools), with a web app manifest for Android.
 
 ## 2.10 (18 December 2026)
 - "Zero Draft Resume" 20-second explainer video inside the resume builder card in the Interactive tab, under the card description (BM and EN versions with background music, follows the language toggle). It shows filling in the sections, writing strong bullet points (weak and strong example), the MQF 2.0 strengths chart and the PDF download.
